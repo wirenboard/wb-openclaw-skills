@@ -112,3 +112,9 @@ function wakeThrottled(key, text, minIntervalMs) {
 - `wb-rules` может извещать OpenClaw о событиях или о результате обработки запроса.
 - Не переусложнять топики заранее, выбирать структуру под конкретный сценарий.
 - Передавать в событии минимум полезного контекста: что произошло, где, когда.
+
+## Telegram без agent turn
+
+`wb-rules` может отправлять Telegram напрямую через `POST /tools/invoke` (`tool=message`, `action=send`) и не запускать agent turn.
+
+Детали, примеры helper-функций и диагностика: `references/wb-rules-telegram-notify.md`.

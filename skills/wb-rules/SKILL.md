@@ -1,6 +1,6 @@
 ---
 name: wb-rules
-description: 'Консультировать по возможностям ПО и web-интерфейса контроллеров Wiren Board и разрабатывать/объяснять/отлаживать скрипты wb-rules на JavaScript. Использовать, когда нужно: (1) понять, какие функции доступны на контроллере и в UI/Cloud, (2) написать или исправить правило wb-rules (when/cron/asSoonAs, virtual devices, timers, modules), (3) диагностировать выполнение правил через логи и системные пути (`/etc/wb-rules`, `/var/run/wb-rules`, `journalctl -u wb-rules`), (4) подготовить практический шаблон автоматизации под Wiren Board.'
+description: 'Консультировать по возможностям ПО и web-интерфейса контроллеров Wiren Board и разрабатывать/объяснять/отлаживать скрипты wb-rules на JavaScript. Использовать, когда нужно: (1) понять, какие функции доступны на контроллере и в UI/Cloud, (2) написать или исправить правило wb-rules (when/cron/asSoonAs, virtual devices, timers, modules), (3) диагностировать выполнение правил через логи и системные пути (`/etc/wb-rules`, `/var/run/wb-rules`, `journalctl -u wb-rules`), (4) подготовить практический шаблон автоматизации под Wiren Board, (5) реализовать интеграцию OpenClaw и wb-rules через MQTT и hooks (`/hooks/wake`).'
 ---
 
 # WB Rules
@@ -15,6 +15,7 @@ description: 'Консультировать по возможностям ПО 
 - `references/wb-software-capabilities.md` для возможностей контроллера, web-интерфейса и WB Cloud;
 - `references/wb-rules-wiki.md` для операционных деталей (где лежат скрипты, как смотреть логи, какие страницы считать актуальными);
 - `references/wb-rules-readme-guide.md` для API и практики написания правил.
+- `references/openclaw-wb-rules-integration.md` для двусторонней интеграции OpenClaw и wb-rules (MQTT и hooks).
 3. Сформировать решение в формате "минимально работающий скрипт + шаги проверки".
 
 ## Практика разработки правил
@@ -37,3 +38,4 @@ description: 'Консультировать по возможностям ПО 
 - `references/wb-software-capabilities.md`: обзор встроенного ПО, web-интерфейса и ключевых функций контроллера.
 - `references/wb-rules-wiki.md`: где хранить скрипты, как диагностировать, какие официальные страницы открывать в первую очередь.
 - `references/wb-rules-readme-guide.md`: компактный справочник по `defineRule`, `defineVirtualDevice`, таймерам, модулям, persistent storage и ограничениям движка.
+- `references/openclaw-wb-rules-integration.md`: минимальная рабочая схема OpenClaw <-> wb-rules, настройка hooks, примеры `curl`/`wb-rules`, throttling и практические ограничения.

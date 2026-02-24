@@ -36,6 +36,33 @@ curl -sS http://127.0.0.1:18789/tools/invoke \
   }'
 ```
 
+## Рабочий пример на js
+
+```bash
+function shellEscapeSingleQuotes(s) {
+  return String(s).replace(/'/g, "'\\''");
+}
+
+function sendTelegram(text) {
+  var msg = shellEscapeSingleQuotes(text);
+  var target = shellEscapeSingleQuotes(TELEGRAM_TARGET);
+
+  // Token is taken from OpenClaw user service file to avoid hardcoding secrets in wb-rules.
+  var cmd =
+    "TOKEN=$(grep -m1 'OPENCLAW_GATEWAY_TOKEN=' /root/.config/systemd/user/openclaw-gateway.service | sed 's/.*=//'); " +
+    "[ -n \"$TOKEN\" ] || exit 1; " +
+    "curl -sS --max-time 3 http://127.0.0.1:18789/tools/invoke " +
+    "-H 'Authorization: Bearer '" +
+    '"$TOKEN" ' +
+    "-H 'Content-Type: application/json' " +
+    "--data '{\"tool\":\"message\",\"action\":\"send\",\"args\":{\"channel\":\"telegram\",\"target\":\"" + target + "\",\"message\":\"" + msg + "\"}}' " +
+    ">/dev/null 2>&1";
+
+  runShellCommand(cmd);
+}
+```
+
+
 Для forum topic использовать `target` в формате `-1001234567890:topic:123`.
 
 ## Helper для wb-rules

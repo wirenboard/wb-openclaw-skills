@@ -1,6 +1,6 @@
 ---
 name: wb-rules
-description: 'Консультировать по возможностям ПО и web-интерфейса контроллеров Wiren Board и разрабатывать/объяснять/отлаживать скрипты wb-rules на JavaScript. Использовать, когда нужно: (1) понять, какие функции доступны на контроллере и в UI/Cloud, (2) написать или исправить правило wb-rules (when/cron/asSoonAs, virtual devices, timers, modules), (3) диагностировать выполнение правил через логи и системные пути (`/etc/wb-rules`, `/var/run/wb-rules`, `journalctl -u wb-rules`), (4) подготовить практический шаблон автоматизации под Wiren Board, (5) реализовать интеграцию OpenClaw и wb-rules через MQTT и hooks (`/hooks/wake`), (6) настроить быстрые Telegram-уведомления из wb-rules через `POST /tools/invoke` (напрямую или в hybrid-схеме с агентом).'
+description: 'Разрабатывать, объяснять и отлаживать серверные скрипты автоматизации wb-rules на JavaScript на контроллерах Wiren Board: `defineRule` (whenChanged/when/asSoonAs/cron), virtual devices, timers, modules, PersistentStorage, диагностика через `journalctl -u wb-rules`, `/etc/wb-rules`, `/var/run/wb-rules`, и интеграция с внешними сервисами через MQTT/hooks (`/hooks/wake`) и `POST /tools/invoke` (Telegram).'
 ---
 
 # WB Rules

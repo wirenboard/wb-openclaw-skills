@@ -8,28 +8,31 @@
 ## Вариант 1: прямой URL под `/static`
 
 - `http://<wb-ip>/static/my-ui.html`
+- или `http://<wb-ip>/static/my-ui/index.html`
 
 ## Вариант 2: отдельный route
 
-Создать `/etc/nginx/includes/default.wb.d/my-ui.conf`:
+Создать `/etc/nginx/includes/default.wb.d/my-ui.conf`, если нужен удобный URL `/my-ui/`:
 
 ```nginx
-location = /my-ui {
-    alias /var/www/static/my-ui.html;
-    default_type text/html;
+location ^~ /my-ui/ {
+    alias /var/www/static/my-ui/;
+    index index.html;
+    try_files $uri $uri/ /my-ui/index.html;
 }
 ```
 
 Применить:
 
 ```bash
-nginx -t && nginx -s reload
+nginx -t
+systemctl reload nginx
 ```
 
 Проверить:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/my-ui
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/my-ui/
 ```
 
 Ожидание: `200`.
@@ -51,4 +54,4 @@ ss -tlnp | grep 18883
 
 - Удалить добавленный `my-ui.conf`.
 - Удалить временные static-файлы, если они были тестовыми.
-- Выполнить `nginx -t && nginx -s reload`.
+- Выполнить `nginx -t` и `systemctl reload nginx`.

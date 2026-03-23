@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WB WebUI</title>
+  <!-- Optional custom CSS -->
+  <!-- <link rel="stylesheet" href="./styles.css?v=1" /> -->
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; }
+    .row { margin: 8px 0; }
+    #mqttStatus.online { color: #0a7c3a; }
+    #mqttStatus.offline { color: #9b1c1c; }
+    #toast { position: fixed; bottom: 12px; left: 12px; background: #222; color: #fff; padding: 8px 10px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Tech-min skeleton: MQTT status + toast. Structure sections according to the user's design. -->
+  <h1>WB WebUI</h1>
+
+  <div class="row">
+    MQTT: <strong id="mqttStatus" class="offline">MQTT offline</strong>
+  </div>
+
+  <!-- Insert your UI sections here -->
+
+  <div id="toast"></div>
+
+  <!-- Local asset from wb-webui skill -->
+  <script src="./paho-mqtt-min.js"></script>
+  <!-- Stable logic starter -->
+  <script src="./app.js?v=1"></script>
+</body>
+</html>

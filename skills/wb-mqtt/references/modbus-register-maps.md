@@ -2,7 +2,7 @@
 
 Полная информация о modbus регистрах устройств Wiren Board
 
-> Файл сгенерирован: 2026-02-18.
+> Файл сгенерирован: 2026-03-13.
 
 ## Модули аналоговых и дискретных входов
 
@@ -41,6 +41,7 @@
 
 - WB-MS v.2: [registers/wb-ms_v2_registers.flat.md](registers/wb-ms_v2_registers.flat.md)
 - WB-MIR v.2: [registers/wb-mir_v2_registers.flat.md](registers/wb-mir_v2_registers.flat.md)
+- WB-MSW v.4: [registers/wb-mswv_4_registers.flat.md](registers/wb-mswv_4_registers.flat.md)
 
 ## Холодильное оборудование (WB-REF)
 

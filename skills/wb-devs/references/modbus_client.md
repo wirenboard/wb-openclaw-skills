@@ -49,7 +49,7 @@ NOTE: if first reference address starts at 0, set -0
 - Нужно быстро прочитать регистр и драйвер `wb-mqtt-serial` работает: начинай с `modbus_client_rpc`.
 - Нужно проверить “чистую” линию, есть подозрение на конфликт, нужно много экспериментов: останови `wb-mqtt-serial` и используй `modbus_client`.
 
-Если `modbus_client` падает с `Device or resource busy`: см. `references/system-and-logs.md`.
+Если `modbus_client` падает с `Device or resource busy`: см. `references/systemd-and-logs.md`.
 
 ## RTU: типовые примеры
 
@@ -63,6 +63,22 @@ modbus_client --debug -mrtu -b9600 -pnone -s2 /dev/ttyRS485-1 -a178 -t0x03 -r128
 
 ```bash
 modbus_client -mrtu -b9600 -pnone -s2 /dev/ttyRS485-1 -a178 -t0x03 -r128 -c1
+```
+
+## Проверка связи с устройством только в bootloader
+
+Если на устройстве нет основной прошивки (например, монотонно мигает зелёный LED), обычные “рабочие” регистры (`128`, `200`, `250`) могут не отвечать. Для bootloader-проверки используй чтение подписи:
+
+```bash
+modbus_client --debug -mrtu -b9600 -pnone -s2 /dev/ttyRS485-N -a<ID> -t0x03 -r290 -c12
+```
+
+Это запрос `holding 290..301` (строка firmware signature), который поддерживается bootloader.
+
+Практический кейс: устройство c `id=79`, на шине `/dev/ttyRS485-2` не отвечало на `9600`, но стабильно отвечало на `115200 8N2`:
+
+```bash
+modbus_client --debug -mrtu -b115200 -pnone -s2 /dev/ttyRS485-2 -a79 -t0x03 -r290 -c12
 ```
 
 ## TCP: типовые примеры
@@ -122,6 +138,7 @@ modbus_client --debug -mrtu -b9600 -pnone -s2 /dev/ttyRS485-1 -a1 -t0x06 -r110 1
 - Таймауты: неверные UART параметры (baud/parity/stop), неверный slave ID, физика линии.
 - Таймауты на “живом” устройстве часто оказываются банально неверным портом (`/dev/ttyRS485-1` vs `/dev/ttyRS485-2`).
   Перед диагностикой всегда сверяй `slave_id -> path` в `/etc/wb-mqtt-serial.conf`.
+- Для устройства в bootloader таймаут на `-r128` не означает “устройство мёртвое”: сначала проверь `-r290 -c12` и перебери минимум `9600` и `115200` (всегда `8N2`).
 - `modbus_client_rpc` выводит только `ERROR occurred`: перезапусти с `--debug`, чтобы увидеть `Error code` и `Error data`.
 - Для `modbus_client_rpc` сервис `wb-mqtt-serial` должен быть запущен. Если он `inactive (dead)`, сначала:
 

@@ -14,7 +14,8 @@ description: 'Разрабатывать, объяснять и отлажива
 2. Открыть только нужный reference-файл:
 - `references/wb-software-capabilities.md` для возможностей контроллера, web-интерфейса и WB Cloud;
 - `references/wb-rules-wiki.md` для операционных деталей (где лежат скрипты, как смотреть логи, какие страницы считать актуальными);
-- `references/wb-rules-readme-guide.md` для API и практики написания правил.
+- `references/wb-rules-cheatsheet.md` для быстрого поиска сигнатур и параметров API (компактный справочник);
+- `references/wb-rules-full-guide.md` для полных примеров, таблиц типов/параметров и детального описания API;
 - `references/openclaw-wb-rules-integration.md` для двусторонней интеграции OpenClaw и wb-rules (MQTT и hooks).
 - `references/wb-rules-telegram-notify.md` для быстрой отправки Telegram-уведомлений из wb-rules без agent turn и для hybrid-сценариев.
 3. Сформировать решение в формате "минимально работающий скрипт + шаги проверки".
@@ -32,12 +33,13 @@ description: 'Разрабатывать, объяснять и отлажива
 - Проверять синтаксис и запуск правила на контроллере после деплоя.
 - Читать журнал `wb-rules`: `journalctl -u wb-rules`.
 - Если правило не применяется, проверить файл в `/etc/wb-rules/` и активную копию в `/var/run/wb-rules/`.
-- Для спорных мест сверяться с актуальными документами из `references/` и учитывать ограничения синтаксиса (ES6 поддержан не полностью).
+- Для спорных мест сверяться с `references/wb-rules-cheatsheet.md` (быстрый lookup) или `references/wb-rules-full-guide.md` (детали и примеры) и учитывать ограничения синтаксиса (ES5, не ES6+).
 
 ## Навигация по references
 
 - `references/wb-software-capabilities.md`: обзор встроенного ПО, web-интерфейса и ключевых функций контроллера.
 - `references/wb-rules-wiki.md`: где хранить скрипты, как диагностировать, какие официальные страницы открывать в первую очередь.
-- `references/wb-rules-readme-guide.md`: компактный справочник по `defineRule`, `defineVirtualDevice`, таймерам, модулям, persistent storage и ограничениям движка.
+- `references/wb-rules-cheatsheet.md`: компактный справочник — все сигнатуры API, типы контролов, параметры, ограничения ES5 на одной странице. Открывать первым для быстрого lookup.
+- `references/wb-rules-full-guide.md`: полное руководство с детальным описанием каждой функции, таблицами параметров и готовыми примерами (термостат, освещение, мониторинг, модули). Открывать для написания нетривиальных скриптов.
 - `references/openclaw-wb-rules-integration.md`: минимальная рабочая схема OpenClaw <-> wb-rules, настройка hooks, примеры `curl`/`wb-rules`, throttling и практические ограничения.
 - `references/wb-rules-telegram-notify.md`: direct и hybrid отправка Telegram из wb-rules через `POST /tools/invoke`, токены, helper-функции и диагностика.

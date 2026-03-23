@@ -19,7 +19,7 @@ mosquitto_sub -v -t "/devices/+/controls/+/meta/type" -C 200
 ## Что смотреть, если “ничего не приходит”
 
 - Убедиться, что MQTT брокер жив (обычно локально на контроллере).
-- Проверить, что `wb-mqtt-serial` запущен: см. `references/system-and-logs.md`.
+- Проверить, что `wb-mqtt-serial` запущен: см. `references/systemd-and-logs.md`.
 - Если недавно запускались `modbus_client`/`wb-modbus-scanner`/`wb-mcu-fw-flasher`: убедиться, что `wb-mqtt-serial` снова запущен и не упал.
 
 ## Важный нюанс: MQTT != “физически подключено”

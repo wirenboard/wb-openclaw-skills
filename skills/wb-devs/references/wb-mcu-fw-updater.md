@@ -41,7 +41,7 @@ wb-mcu-fw-updater update-fw /dev/ttyRS485-1 -a 70
 Прошить конкретный файл:
 
 ```bash
-wb-mcu-fw-updater flash-file /dev/ttyRS485-1 -a 70 /tmp/device.wbfw
+wb-mcu-fw-updater flash-file /dev/ttyRS485-1 -a 70 --file /tmp/device.wbfw
 ```
 
 Обновить bootloader:
@@ -58,19 +58,9 @@ wb-mcu-fw-updater recover /dev/ttyRS485-1 -a 10
 
 ## Command / Expect / If not
 
-### Pre-check (обязательно)
-
-- `Command`: `modbus_client -mrtu -pnone -s2 -b9600 /dev/ttyRS485-<N> -a<ID> -t3 -r330 -c8`
-- `Expect`: `SUCCESS ... Data: ... 0x00XX` (последний регистр = `337`)
-- `If not`: проверить правильный порт/адрес и что порт свободен.
-
-Решение по pre-check:
-
-- если в `337` установлен бит `0x0080`, устройство считать тестовым и не запускать автообновление без отдельного подтверждения.
-
 ### Update
 
-- `Command`: `wb-mcu-fw-updater update-fw --debug -f /dev/ttyRS485-<N> -a <ID> [--version X.Y.Z]`
+- `Command`: `wb-mcu-fw-updater update-fw --debug /dev/ttyRS485-<N> -a <ID> [--version X.Y.Z]`
 - `Expect`:
   - `FW version for ...`
   - `Update: <old> -> <new>` (если есть апдейт) или `Is actual: <old> -> <old>`
@@ -78,6 +68,12 @@ wb-mcu-fw-updater recover /dev/ttyRS485-1 -a 10
 - `If not`:
   - `Device or resource busy` / интерактивный prompt про paused clients: освободить порт, убрать параллельные процессы;
   - `Error while sending info block` или `Slave reported device failure`: ограничить дальнейшие удаленные попытки и перейти к recovery/onsite.
+
+Примечание по help текущей версии:
+
+- `-f` у `wb-mcu-fw-updater` это `--force`, а не путь к порту.
+- Порт передаётся позиционным аргументом.
+- Для `flash-file` файл передаётся как `--file <firmware_file>`.
 
 Выбор версии updater (очень важно):
 
@@ -89,16 +85,16 @@ wb-mcu-fw-updater recover /dev/ttyRS485-1 -a 10
 ```bash
 python3 - <<'PY'
 import yaml, urllib.request
-sig='device_signature'         # заменить
+fw_signature='firmware_signature'  # заменить
 release='wb-2507-cb8ea449'     # заменить на ваш release key
 u='https://fw-releases.wirenboard.com/fw/by-signature/release-versions.yaml'
-d=yaml.safe_load(urllib.request.urlopen(u,timeout=20).read().decode())['releases'][sig]
+d=yaml.safe_load(urllib.request.urlopen(u,timeout=20).read().decode())['releases'][fw_signature]
 print('stable :', d.get('stable'))
 print(release+':', d.get(release))
 PY
 ```
 
-- `Expect`: путь вида `fw/by-signature/<sig>/main/<version>.wbfw`.
+- `Expect`: путь вида `fw/by-signature/<fw_signature>/main/<version>.wbfw`.
 - `If not`: если ключа релиза нет, ориентироваться на `stable/testing/unstable` и лог updater (`FW version for ...`).
 
 ### Post-check
@@ -112,13 +108,10 @@ PY
 - `--debug`: включить подробный лог (почти всегда стоит добавлять при разборе проблем).
 - `--force`: принудительные действия (использовать осознанно).
 - `--restore-defaults`: опасно, сбрасывает настройки/калибровки (использовать только если это действительно цель, и после явного подтверждения).
-- Перед `update-fw` делать pre-check служебного маркера загрузчика:
-  - прочитать `330..337`;
-  - если в регистре `337` установлен бит `0x0080`, устройство считать тестовым и не запускать автоматическое обновление без отдельного подтверждения.
 
 Если задача про массовое обновление (`update-all`/`recover-all`), сначала убедись, что конфигурация `wb-mqtt-serial` описывает правильные порты и адреса. Иначе легко “попасть” не в то устройство.
 
 ## Типовые проблемы
 
-- `Device or resource busy`: порт занят `wb-mqtt-serial`. В зависимости от сценария останови сервис (`references/system-and-logs.md`) и повтори.
+- `Device or resource busy`: порт занят `wb-mqtt-serial`. В зависимости от сценария останови сервис (`references/systemd-and-logs.md`) и повтори.
 - Нет связи/таймауты: неверные UART параметры/адрес, проблемы линии, конфликт адресов.

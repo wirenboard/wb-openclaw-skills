@@ -2,6 +2,53 @@
 
 Использовать эти функции как строительные блоки. Они не задают layout/дизайн и покрывают только MQTT/UI-логику.
 
+## Подключение MQTT-клиента
+
+Основной способ: положить рядом со страницей локальную копию `paho-mqtt-min.js` из `assets/` скилла и подключить ее явно.
+
+```html
+<script src="/static/my-ui/paho-mqtt-min.js"></script>
+<script src="/static/my-ui/app.js"></script>
+```
+
+Если страница публикуется не под `/static`, путь к `paho-mqtt-min.js` должен указывать на скопированный рядом asset из этого скилла.
+
+## Create Paho client
+
+```javascript
+function createClient(clientId = `wb-webui-${Date.now()}`) {
+  const host = window.location.hostname;
+  const port = Number(window.location.port || (window.location.protocol === 'https:' ? 443 : 80));
+
+  // Рабочая сигнатура для bundled paho-mqtt-min.js
+  return new Paho.Client(host, port, '/mqtt', clientId);
+
+  // Альтернатива (URI-форма):
+  // const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  // return new Paho.Client(`${scheme}://${window.location.host}/mqtt`, clientId);
+}
+
+function connectClient(client, { onConnect, onConnectionLost, onMessage, onFailure }) {
+  client.onConnectionLost = onConnectionLost;
+  client.onMessageArrived = onMessage;
+  client.connect({
+    reconnect: false,
+    keepAliveInterval: 30,
+    mqttVersion: 4,
+    onSuccess: onConnect,
+    onFailure,
+  });
+}
+```
+
+Примечание:
+- В `Paho` auto-reconnect работает не во всех окружениях одинаково предсказуемо. Для диагностируемых WB-страниц обычно надёжнее свой цикл переподключения поверх `onConnectionLost` и `setTimeout`.
+
+Важно:
+- Не использовать `new Paho.Client(window.location.host, '/mqtt', clientId)` — это невалидная сигнатура.
+- Не использовать `Paho.MQTT.Client`/`Paho.MQTT.Message`, пока явно не подтвержден такой namespace в текущем bundle.
+- Для этого bundle использовать `Paho.Client` и `Paho.Message`.
+
 ## Topic helpers
 
 ```javascript
@@ -36,6 +83,8 @@ function parseControlMessage(deviceId, topic, payload) {
   return { control: rest, value: payload };
 }
 ```
+
+Если сообщение приходит сразу по нескольким устройствам, сначала выделяй `deviceId` из topic, а уже потом применяй этот helper к конкретному устройству.
 
 ## Normalize metadata values
 
@@ -131,7 +180,6 @@ function makeReconnect(connectFn, { minMs = 1000, maxMs = 10000 } = {}) {
 }
 ```
 
-## Safe rendering rule
+## Safe rendering
 
-- Для данных из MQTT использовать только `textContent`/DOM API.
-- Не подставлять payload/meta в `innerHTML` без явного экранирования.
+Правила безопасного рендера MQTT-данных — см. `ui-patterns.md` → «Безопасный рендер».

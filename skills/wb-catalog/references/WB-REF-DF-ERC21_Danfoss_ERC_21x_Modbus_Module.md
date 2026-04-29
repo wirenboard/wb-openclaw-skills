@@ -1,5 +1,7 @@
 # https://wiki.wirenboard.com/wiki/WB-REF-DF-ERC21_Danfoss_ERC_21x_Modbus_Module
 
+Скачать PDF-версию руководства
+
 Купить в интернет-магазине
 
 ## Содержание

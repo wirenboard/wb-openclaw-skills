@@ -1,13 +1,5 @@
 # https://wiki.wirenboard.com/wiki/WB-REF-U-CR_Modbus_Registers
 
-## Содержание
-
-- 1 Описание
-- 2 PJ BASIC
-- 3 PJ EASY
-- 4 μRack
-- 5 Общие регистры
-
 ## Описание
 
 Регистры сетевой карты WB-REF-U-CR зависят от используемого холодильного контроллера Carel и перечислены в таблицах ниже. Данные в таблицах сгруппированы по функциям.
@@ -16,7 +8,7 @@
 
 ## PJ BASIC
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0004 | 4 | discrete | bool | s_pre1 | 1st probe alarm |  |  |  |  |
 | 0x0001 | 1 | discrete | bool | s_pre2 | 2nd probe alarm |  |  |  |  |
@@ -36,17 +28,17 @@
 | 0x0195 | 405 | input | s16 | s_pr1 | Probe 1 reading | 0.1°C/°F | 0 | 0 |  |
 | 0x0199 | 409 | input | s16 | s_pr2 | Probe 2 reading | 0.1°C/°F | 0 | 0 |  |
 | 0x0196 | 406 | input | s16 | s_pr3 | Probe 3 reading | 0.1°C/°F | 0 | 0 |  |
-| 0x0193 | 403 | holdng | s16 | /C1 | Probe 1 offset | 0.1°C/°F | -20 | 20 |  |
-| 0x019C | 412 | holdng | s16 | /C2 | Probe 2 offset | 0.1°C/°F | -20 | 20 |  |
-| 0x019A | 410 | holdng | s16 | St | Set point | 0.1°C/°F |  |  |  |
-| 0x019E | 414 | holdng | s16 | rd | Control differential | 0.1°C/°F | 0 | 19 |  |
-| 0x019F | 415 | holdng | s16 | r1 | Minimum set point allowe | 0.1°C/°F | -50 |  |  |
-| 0x0197 | 407 | holdng | s16 | r2 | Maximum set point allowed | 0.1°C/°F |  | 90 |  |
-| 0x019B | 411 | holdng | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 90 |  |
-| 0x019D | 413 | holdng | s16 | A0 | Alarm and fan differentia | 0.1°C/°F | -20 | 20 |  |
-| 0x0190 | 400 | holdng | s16 | AL | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
-| 0x0198 | 408 | holdng | s16 | AH | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
-| 0x0192 | 402 | holdng | s16 | F1 | Fan control set point | 0.1°C/°F | -50 | 90 |  |
+| 0x0193 | 403 | holding | s16 | /C1 | Probe 1 offset | 0.1°C/°F | -20 | 20 |  |
+| 0x019C | 412 | holding | s16 | /C2 | Probe 2 offset | 0.1°C/°F | -20 | 20 |  |
+| 0x019A | 410 | holding | s16 | St | Set point | 0.1°C/°F |  |  |  |
+| 0x019E | 414 | holding | s16 | rd | Control differential | 0.1°C/°F | 0 | 19 |  |
+| 0x019F | 415 | holding | s16 | r1 | Minimum set point allowe | 0.1°C/°F | -50 |  |  |
+| 0x0197 | 407 | holding | s16 | r2 | Maximum set point allowed | 0.1°C/°F |  | 90 |  |
+| 0x019B | 411 | holding | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 90 |  |
+| 0x019D | 413 | holding | s16 | A0 | Alarm and fan differentia | 0.1°C/°F | -20 | 20 |  |
+| 0x0190 | 400 | holding | s16 | AL | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
+| 0x0198 | 408 | holding | s16 | AH | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
+| 0x0192 | 402 | holding | s16 | F1 | Fan control set point | 0.1°C/°F | -50 | 90 |  |
 | 0x0007 | 7 | discrete | u16 | s_din1 | Status of digital input 1 |  | 0 | 0 |  |
 | 0x0000 | 0 | discrete | u16 | s_r1 | Compressor relay status |  | 0 | 0 |  |
 | 0x000D | 13 | discrete | u16 | s_r2 | Defrost relay status |  | 0 | 0 |  |
@@ -59,23 +51,27 @@
 | 0x0013 | 19 | coil | u16 | F0 | Fan management |  | 0 | 1 |  |
 | 0x0016 | 22 | coil | u16 | F3 | Fan in defrost |  | 0 | 1 |  |
 | 0x001F | 31 | coil | u16 | s_cONOFF | ON/OFF command |  | 0 | 1 |  |
-| 0x01A6 | 422 | holdng | u16 | c0 | Comp. and fan start delay | Минуты | 0 | 99 |  |
-| 0x01A3 | 419 | holdng | u16 | c2 | Minimum compressor off ti | Минуты | 0 | 99 |  |
-| 0x01AC | 428 | holdng | u16 | d0 | Defrost type |  | 0 | 4 |  |
-| 0x01AA | 426 | holdng | u16 | dI | Interval between defrosts | Часы | 0 | 24 |  |
-| 0x01AE | 430 | holdng | u16 | dP | Maximum defrost duration | Минуты | 1 | 99 |  |
-| 0x01AF | 431 | holdng | u16 | dd | Dripping time after defro | Минуты | 0 | 15 |  |
-| 0x01A7 | 423 | holdng | u16 | Ad | Low and high temperature | Минуты | 0 | 99 |  |
-| 0x01AB | 427 | holdng | u16 | A4 | Third input configuration |  | 0 | 2 |  |
-| 0x01AD | 429 | holdng | u16 | F2 | Fan off with compressor o | 0.1°C/°F | 0 | 2 |  |
-| 0x01A0 | 416 | holdng | u16 | Fd | Post dripping time | Минуты | 0 | 15 |  |
-| 0x01A8 | 424 | holdng | u16 | F4 | Start delay when fan on | Секунды | 1 | 99 |  |
-| 0x01A2 | 418 | holdng | u16 | F5 | Fan on time (with F2=2) | Минуты | 1 | 99 |  |
-| 0x01A1 | 417 | holdng | u16 | F6 | Fan off time (with F2=2) | Минуты | 1 | 99 |  |
+| 0x0191 | 401 | input | u16 | hw_RTC | RTC presence |  | 0 | 1 |  |
+| 0x0194 | 404 | input | u16 | hw_model | Machine model |  | 0 | 255 |  |
+| 0x01A5 | 421 | input | u16 | hw_probe | Probe type NTC/PTC |  | 0 | 1 |  |
+| 0x01A9 | 425 | holding | u16 | PS | Setup parameters password |  |  |  |  |
+| 0x01A6 | 422 | holding | u16 | c0 | Comp. and fan start delay | Минуты | 0 | 99 |  |
+| 0x01A3 | 419 | holding | u16 | c2 | Minimum compressor off ti | Минуты | 0 | 99 |  |
+| 0x01AC | 428 | holding | u16 | d0 | Defrost type |  | 0 | 4 |  |
+| 0x01AA | 426 | holding | u16 | dI | Interval between defrosts | Часы | 0 | 24 |  |
+| 0x01AE | 430 | holding | u16 | dP | Maximum defrost duration | Минуты | 1 | 99 |  |
+| 0x01AF | 431 | holding | u16 | dd | Dripping time after defro | Минуты | 0 | 15 |  |
+| 0x01A7 | 423 | holding | u16 | Ad | Low and high temperature | Минуты | 0 | 99 |  |
+| 0x01AB | 427 | holding | u16 | A4 | Third input configuration |  | 0 | 2 |  |
+| 0x01AD | 429 | holding | u16 | F2 | Fan off with compressor o | 0.1°C/°F | 0 | 2 |  |
+| 0x01A0 | 416 | holding | u16 | Fd | Post dripping time | Минуты | 0 | 15 |  |
+| 0x01A8 | 424 | holding | u16 | F4 | Start delay when fan on | Секунды | 1 | 99 |  |
+| 0x01A2 | 418 | holding | u16 | F5 | Fan on time (with F2=2) | Минуты | 1 | 99 |  |
+| 0x01A1 | 417 | holding | u16 | F6 | Fan off time (with F2=2) | Минуты | 1 | 99 |  |
 | 0x01A4 | 420 | input | s16 | H0 | Serial address |  | 0 | 207 |  |
 ## PJ EASY
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0007 | 7 | discrete | bool | Dig.input | Digital input status |  |  |  |  |
 | 0x0000 | 0 | discrete | bool | Rel. comp. | Compressor relay status |  |  |  |  |
@@ -104,77 +100,78 @@
 | 0x0199 | 409 | input | s16 | s_pr1 | Probe 1 status | 0.1°C/°F | 0 | 0 |  |
 | 0x0196 | 406 | input | s16 | s_pr2 | Probe 2 status | 0.1°C/°F | 0 | 0 |  |
 | 0x0193 | 403 | input | s16 | s_pr3 | Probe 3 status | 0.1°C/°F | 0 | 0 |  |
-| 0x019C | 412 | holdng | s16 | /C1 | Probe 1 offset | 0.1°C/°F |  | 12 |  |
-| 0x019A | 410 | holdng | s16 | /C2 | Probe 2 offset | 0.1°C/°F |  | 12 |  |
-| 0x019E | 414 | holdng | s16 | /C3 | Probe 3 offset | 0.1°C/°F |  | 12 |  |
-| 0x019F | 415 | holdng | s16 | St | User set point | 0.1°C/°F |  |  |  |
-| 0x0197 | 407 | holdng | s16 | rd | Differential | 0.1°C/°F | 0 | 19 |  |
-| 0x019B | 411 | holdng | s16 | r1 | Minimum set point allowed | 0.1°C/°F | -50 | pk78 |  |
-| 0x019D | 413 | holdng | s16 | r2 | Maximum set point allowed | 0.1°C/°F | pk79 | 150 |  |
-| 0x0190 | 400 | holdng | s16 | r4 | Night-time set point diff | 0.1°C/°F | -50 | 50 |  |
-| 0x0198 | 408 | holdng | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 127 |  |
-| 0x0192 | 402 | holdng | s16 | A0 | Al and fan differential | 0.1°C/°F | -20 | 20 |  |
-| 0x0191 | 401 | holdng | s16 | AL | Low temperature alarm | 0.1°C/°F | -50 | 150 |  |
-| 0x0194 | 404 | holdng | s16 | AH | High temperature alarm | 0.1°C/°F | -50 | 150 |  |
-| 0x01A5 | 421 | holdng | s16 | Ac | Dirty cond Al set point | 0.1°C/°F | -50 | 150 |  |
-| 0x01A9 | 425 | holdng | s16 | AE | Dirty cond Al temp. diff. | 0.1°C/°F | 0.1 | 20 |  |
-| 0x01A6 | 422 | holdng | s16 | F1 | Evap fan control sp | 0.1°C/°F | -50 | 127 |  |
-| 0x01A3 | 419 | holdng | u16 | tc_d | RTC day of the week | День | 1 | 7 |  |
-| 0x01AC | 428 | holdng | u16 | tc_h | RTC hour | Часы | 0 | 23 |  |
-| 0x01AA | 426 | holdng | u16 | tc_m | RTC minutes | Минуты | 0 | 59 |  |
+| 0x019C | 412 | holding | s16 | /C1 | Probe 1 offset | 0.1°C/°F |  | 12 |  |
+| 0x019A | 410 | holding | s16 | /C2 | Probe 2 offset | 0.1°C/°F |  | 12 |  |
+| 0x019E | 414 | holding | s16 | /C3 | Probe 3 offset | 0.1°C/°F |  | 12 |  |
+| 0x019F | 415 | holding | s16 | St | User set point | 0.1°C/°F |  |  |  |
+| 0x0197 | 407 | holding | s16 | rd | Differential | 0.1°C/°F | 0 | 19 |  |
+| 0x019B | 411 | holding | s16 | r1 | Minimum set point allowed | 0.1°C/°F | -50 | pk78 |  |
+| 0x019D | 413 | holding | s16 | r2 | Maximum set point allowed | 0.1°C/°F | pk79 | 150 |  |
+| 0x0190 | 400 | holding | s16 | r4 | Night-time set point diff | 0.1°C/°F | -50 | 50 |  |
+| 0x0198 | 408 | holding | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 127 |  |
+| 0x0192 | 402 | holding | s16 | A0 | Al and fan differential | 0.1°C/°F | -20 | 20 |  |
+| 0x0191 | 401 | holding | s16 | AL | Low temperature alarm | 0.1°C/°F | -50 | 150 |  |
+| 0x0194 | 404 | holding | s16 | AH | High temperature alarm | 0.1°C/°F | -50 | 150 |  |
+| 0x01A5 | 421 | holding | s16 | Ac | Dirty cond Al set point | 0.1°C/°F | -50 | 150 |  |
+| 0x01A9 | 425 | holding | s16 | AE | Dirty cond Al temp. diff. | 0.1°C/°F | 0.1 | 20 |  |
+| 0x01A6 | 422 | holding | s16 | F1 | Evap fan control sp | 0.1°C/°F | -50 | 127 |  |
+| 0x01A3 | 419 | holding | u16 | tc_d | RTC day of the week | День | 1 | 7 |  |
+| 0x01AC | 428 | holding | u16 | tc_h | RTC hour | Часы | 0 | 23 |  |
+| 0x01AA | 426 | holding | u16 | tc_m | RTC minutes | Минуты | 0 | 59 |  |
 | 0x01AE | 430 | input | u16 | hw_RTC | RTC presence |  | 0 | 1 |  |
 | 0x01AF | 431 | input | u16 | hw_model | Machine model |  | 0 | 255 |  |
 | 0x01A7 | 423 | input | u16 | hw_probe | Probe type NTC/PTC |  | 0 | 1 |  |
-| 0x01AD | 429 | holdng | u16 | /2 | Probe meas. stability |  | 1 | 15 |  |
-| 0x01A0 | 416 | holdng | u16 | /4 | Select display probe |  | 1 | 3 |  |
-| 0x01A8 | 424 | holdng | u16 | r3 | Direct/reverse |  | 0 | 2 |  |
-| 0x01A2 | 418 | holdng | u16 | c0 | Start delay after Pow-on | Минуты | 0 | 100 |  |
-| 0x01A1 | 417 | holdng | u16 | c1 | Delay between starts | Минуты | 0 | 100 |  |
-| 0x01A4 | 420 | holdng | u16 | c2 | Min compressor OFF time | Минуты | 0 | 100 |  |
-| 0x01B5 | 437 | holdng | u16 | c3 | Min compressor ON time | Минуты | 0 | 100 |  |
-| 0x01B9 | 441 | holdng | u16 | c4 | Duty setting time | Минуты | 0 | 100 |  |
-| 0x01B6 | 438 | holdng | u16 | cc | Continuous cycle duration | Часы | 0 | 15 |  |
-| 0x01B3 | 435 | holdng | u16 | c6 | Temp al bypass after c.c. | Часы | 0 | 15 |  |
-| 0x01BC | 444 | holdng | u16 | d0 | Type of defrost |  | 0 | 4 |  |
-| 0x01BA | 442 | holdng | u16 | dI | Defrost interval | Часы |  |  |  |
-| 0x01BE | 446 | holdng | u16 | dP | Maximum defrost duration | Минуты |  |  |  |
-| 0x01BF | 447 | holdng | u16 | d5 | Def delay P-on, En Dig-In | Минуты | 0 | 199 |  |
-| 0x01B7 | 439 | holdng | u16 | dd | Dripping time | Минуты | 0 | 15 |  |
-| 0x01BB | 443 | holdng | u16 | d8 | Alarm off after defrost | Часы | 0 | 15 |  |
-| 0x01BD | 445 | holdng | u16 | Ad | Temperature alarm delay | Минуты |  |  |  |
-| 0x01B0 | 432 | holdng | u16 | A4 | 3rd input conf. |  | 0 | 11 |  |
-| 0x01B8 | 440 | holdng | u16 | A7 | Digital input alarm delay | Минуты | 0 | 199 |  |
-| 0x01B2 | 434 | holdng | u16 | Acd | Dirty cond. alarm delay | Минуты | 0 | 250 |  |
-| 0x01B1 | 433 | holdng | u16 | Fd | Post-dripping timeout | Минуты | 0 | 15 |  |
+| 0x01AB | 427 | holding | u16 | PS | Setup parameters password |  |  |  |  |
+| 0x01AD | 429 | holding | u16 | /2 | Probe meas. stability |  | 1 | 15 |  |
+| 0x01A0 | 416 | holding | u16 | /4 | Select display probe |  | 1 | 3 |  |
+| 0x01A8 | 424 | holding | u16 | r3 | Direct/reverse |  | 0 | 2 |  |
+| 0x01A2 | 418 | holding | u16 | c0 | Start delay after Pow-on | Минуты | 0 | 100 |  |
+| 0x01A1 | 417 | holding | u16 | c1 | Delay between starts | Минуты | 0 | 100 |  |
+| 0x01A4 | 420 | holding | u16 | c2 | Min compressor OFF time | Минуты | 0 | 100 |  |
+| 0x01B5 | 437 | holding | u16 | c3 | Min compressor ON time | Минуты | 0 | 100 |  |
+| 0x01B9 | 441 | holding | u16 | c4 | Duty setting time | Минуты | 0 | 100 |  |
+| 0x01B6 | 438 | holding | u16 | cc | Continuous cycle duration | Часы | 0 | 15 |  |
+| 0x01B3 | 435 | holding | u16 | c6 | Temp al bypass after c.c. | Часы | 0 | 15 |  |
+| 0x01BC | 444 | holding | u16 | d0 | Type of defrost |  | 0 | 4 |  |
+| 0x01BA | 442 | holding | u16 | dI | Defrost interval | Часы |  |  |  |
+| 0x01BE | 446 | holding | u16 | dP | Maximum defrost duration | Минуты |  |  |  |
+| 0x01BF | 447 | holding | u16 | d5 | Def delay P-on, En Dig-In | Минуты | 0 | 199 |  |
+| 0x01B7 | 439 | holding | u16 | dd | Dripping time | Минуты | 0 | 15 |  |
+| 0x01BB | 443 | holding | u16 | d8 | Alarm off after defrost | Часы | 0 | 15 |  |
+| 0x01BD | 445 | holding | u16 | Ad | Temperature alarm delay | Минуты |  |  |  |
+| 0x01B0 | 432 | holding | u16 | A4 | 3rd input conf. |  | 0 | 11 |  |
+| 0x01B8 | 440 | holding | u16 | A7 | Digital input alarm delay | Минуты | 0 | 199 |  |
+| 0x01B2 | 434 | holding | u16 | Acd | Dirty cond. alarm delay | Минуты | 0 | 250 |  |
+| 0x01B1 | 433 | holding | u16 | Fd | Post-dripping timeout | Минуты | 0 | 15 |  |
 | 0x01B4 | 436 | input | u16 | H0 | Serial address |  | 0 | 207 |  |
-| 0x01C5 | 453 | holdng | u16 | H1 | AUX output configuration |  | 0 | 3 |  |
-| 0x01C9 | 457 | holdng | u16 | H2 | Enable keypad |  | 0 | 2 |  |
-| 0x01C6 | 454 | holdng | u16 | H5 | ID code (read-only) |  | 1 | 199 |  |
-| 0x01C3 | 451 | holdng | u16 | EZY | Sel set of default param |  | 0 | 4 |  |
-| 0x01CC | 460 | holdng | u16 | d1d | Defrost time band 1st day | Дни | 0 | 11 |  |
-| 0x01CA | 458 | holdng | u16 | d1h | Time band 1st hour | Часы | 0 | 23 |  |
-| 0x01CE | 462 | holdng | u16 | d1m | Time band 1st minutes | Минуты | 0 | 59 |  |
-| 0x01CF | 463 | holdng | u16 | d2d | Defrost time band 2nd day | Дни | 0 | 11 |  |
-| 0x01C7 | 455 | holdng | u16 | d2h | Time band 2nd hour | Часы | 0 | 23 |  |
-| 0x01CB | 459 | holdng | u16 | d2m | Time band 2nd minutes | Минуты | 0 | 59 |  |
-| 0x01CD | 461 | holdng | u16 | d3d | Defrost time band 3rd day | Дни | 0 | 11 |  |
-| 0x01C0 | 448 | holdng | u16 | d3h | Time band 3rd hour | Часы | 0 | 23 |  |
-| 0x01C8 | 456 | holdng | u16 | d3m | Time band 3rd minutes | Минуты | 0 | 59 |  |
-| 0x01C2 | 450 | holdng | u16 | d4d | Defrost time band 4th day | Дни | 0 | 11 |  |
-| 0x01C1 | 449 | holdng | u16 | d4h | Time band 4th hour | Часы | 0 | 23 |  |
-| 0x01C4 | 452 | holdng | u16 | d4m | Time band 4th minutes | Минуты | 0 | 59 |  |
-| 0x01D5 | 469 | holdng | u16 | nOd | Night time band ON day | Дни | 0 | 11 |  |
-| 0x01D9 | 473 | holdng | u16 | nOh | Night time band ON hour | Часы | 0 | 23 |  |
-| 0x01D6 | 470 | holdng | u16 | nOm | Night time band ON min. | Минуты | 0 | 59 |  |
-| 0x01D3 | 467 | holdng | u16 | nFd | Night time band OFF day | Дни | 0 | 11 |  |
-| 0x01DC | 476 | holdng | u16 | nFh | Night time band OFF hour | Часы | 0 | 23 |  |
-| 0x01DA | 474 | holdng | u16 | nFm | Night time band OFF min | Минуты | 0 | 59 |  |
-| 0x01DE | 478 | holdng | u16 | AOd | AUX time band ON day | Дни | 0 | 11 |  |
-| 0x01DF | 479 | holdng | u16 | AOh | AUX time band ON hour | Часы | 0 | 23 |  |
-| 0x01D7 | 471 | holdng | u16 | AOm | AUX time band ON minutes | Минуты | 0 | 59 |  |
-| 0x01DB | 475 | holdng | u16 | AFd | AUX time band OFF day | Дни | 0 | 11 |  |
-| 0x01DD | 477 | holdng | u16 | AFh | AUX time band OFF hour | Часы | 0 | 23 |  |
-| 0x01D0 | 464 | holdng | u16 | AFm | AUX time band OFF minutes | Минуты | 0 | 59 |  |
+| 0x01C5 | 453 | holding | u16 | H1 | AUX output configuration |  | 0 | 3 |  |
+| 0x01C9 | 457 | holding | u16 | H2 | Enable keypad |  | 0 | 2 |  |
+| 0x01C6 | 454 | holding | u16 | H5 | ID code (read-only) |  | 1 | 199 |  |
+| 0x01C3 | 451 | holding | u16 | EZY | Sel set of default param |  | 0 | 4 |  |
+| 0x01CC | 460 | holding | u16 | d1d | Defrost time band 1st day | Дни | 0 | 11 |  |
+| 0x01CA | 458 | holding | u16 | d1h | Time band 1st hour | Часы | 0 | 23 |  |
+| 0x01CE | 462 | holding | u16 | d1m | Time band 1st minutes | Минуты | 0 | 59 |  |
+| 0x01CF | 463 | holding | u16 | d2d | Defrost time band 2nd day | Дни | 0 | 11 |  |
+| 0x01C7 | 455 | holding | u16 | d2h | Time band 2nd hour | Часы | 0 | 23 |  |
+| 0x01CB | 459 | holding | u16 | d2m | Time band 2nd minutes | Минуты | 0 | 59 |  |
+| 0x01CD | 461 | holding | u16 | d3d | Defrost time band 3rd day | Дни | 0 | 11 |  |
+| 0x01C0 | 448 | holding | u16 | d3h | Time band 3rd hour | Часы | 0 | 23 |  |
+| 0x01C8 | 456 | holding | u16 | d3m | Time band 3rd minutes | Минуты | 0 | 59 |  |
+| 0x01C2 | 450 | holding | u16 | d4d | Defrost time band 4th day | Дни | 0 | 11 |  |
+| 0x01C1 | 449 | holding | u16 | d4h | Time band 4th hour | Часы | 0 | 23 |  |
+| 0x01C4 | 452 | holding | u16 | d4m | Time band 4th minutes | Минуты | 0 | 59 |  |
+| 0x01D5 | 469 | holding | u16 | nOd | Night time band ON day | Дни | 0 | 11 |  |
+| 0x01D9 | 473 | holding | u16 | nOh | Night time band ON hour | Часы | 0 | 23 |  |
+| 0x01D6 | 470 | holding | u16 | nOm | Night time band ON min. | Минуты | 0 | 59 |  |
+| 0x01D3 | 467 | holding | u16 | nFd | Night time band OFF day | Дни | 0 | 11 |  |
+| 0x01DC | 476 | holding | u16 | nFh | Night time band OFF hour | Часы | 0 | 23 |  |
+| 0x01DA | 474 | holding | u16 | nFm | Night time band OFF min | Минуты | 0 | 59 |  |
+| 0x01DE | 478 | holding | u16 | AOd | AUX time band ON day | Дни | 0 | 11 |  |
+| 0x01DF | 479 | holding | u16 | AOh | AUX time band ON hour | Часы | 0 | 23 |  |
+| 0x01D7 | 471 | holding | u16 | AOm | AUX time band ON minutes | Минуты | 0 | 59 |  |
+| 0x01DB | 475 | holding | u16 | AFd | AUX time band OFF day | Дни | 0 | 11 |  |
+| 0x01DD | 477 | holding | u16 | AFh | AUX time band OFF hour | Часы | 0 | 23 |  |
+| 0x01D0 | 464 | holding | u16 | AFm | AUX time band OFF minutes | Минуты | 0 | 59 |  |
 | 0x0004 | 4 | discrete | bool | s_pre1 | 1st probe alarm |  |  |  |  |
 | 0x0001 | 1 | discrete | bool | s_pre2 | 2nd probe alarm |  |  |  |  |
 | 0x0009 | 9 | discrete | bool | s_pre3 | 3rd probe alarm |  |  |  |  |
@@ -192,7 +189,7 @@
 | 0x001C | 28 | discrete | bool | s_Dor | Open door alarm state |  |  |  |  |
 ## μRack
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0195 | 405 | input | s16 | LP1 | Probe B4 | 0.1bar |  |  |  |
 | 0x0199 | 409 | input | s16 | HP/LP2 | Probe B1 | 0.1bar/0.1°C |  |  |  |
@@ -384,9 +381,9 @@
 
 | Адрес / Dec | Адрес / Hex | Параметры регистра / Тип | Параметры регистра / Доступ | Параметры регистра / Формат | Описание | Значения | Примечание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 110 | 0x006E | Holding | RW | u16 | Скорость порта RS-485.<br>Настройка параметров подключения по RS-485 | x100, Боды<br>12 — 1200 бит/с,<br>24 — 2400 бит/с,<br>48 — 4800 бит/с,<br>96 — 9600 бит/с,<br>192 — 19 200 бит/с,<br>384 — 38 400 бит/с,<br>576 — 57 600 бит/с,<br>1152 — 115 200 бит/с |  |
-| 111 | 0x006F | Holding | RW | u16 | Настройка бита чётности порта RS-485 | 0 — нет бита чётности (none),<br>1 — нечётный (odd),<br>2 — чётный (even) |  |
-| 112 | 0x0070 | Holding | RW | u16 | Количество стоп-битов порта RS-485<br>Подробнее: игнорирование стопбитов | 1, 2 |  |
+| 110 | 0x006E | Holding | RW | u16 | Скорость порта RS-485. | x100, Боды |  |
+| 111 | 0x006F | Holding | RW | u16 | Настройка бита чётности порта RS-485 | 0 — нет бита чётности (none), |  |
+| 112 | 0x0070 | Holding | RW | u16 | Количество стоп-битов порта RS-485 | 1, 2 |  |
 | 128 | 0x0080 | Holding | RW | u16 | Modbus-адрес устройства (подробнее) |  |  |
 | 200-205 | 0x00C8 - 0x00CD | Input | RO | string | Модель устройства |  |  |
 | 206-219 | 0x00CE - 0x00DB | Input | RO | string | Расширение модели устройства. | Для чтения модели устройства нужно читать диапазон из 20 регистров (200 - 219) | Только в версиях прошивок, где есть Быстрый Modbus |
@@ -405,8 +402,8 @@
 | 120 | 0x0078 | Holding | RW | u16 | Перезагрузка устройства без сохранения состояния | любое, отличное от 0 перезагружает устройство |  |
 | 129 | 0x0081 | Holding | RW | u16 | Перевод в режим обновления прошивки на 2 минуты | любое, отличное от 0 переводит устройство в режим обновления прошивки |  |
 | 330-336 | 0x014A - 0x0150 | Holding | RO | string | Версия загрузчика |  |  |
-| 113 | 0x0071 | Holding | RW | u16 | Время перед отправкой ответа на modbus запрос | мс<br>0 - 254 (0) | Только в версиях прошивок, где есть Быстрый Modbus |
-| 114 | 0x0072 | Holding | RW | u16 | Режим непрерывного чтения регистров с зазором | 0 - отключен<br>1 - включен<br>2 - включение сохраняется после перезагрузки | Только в версиях прошивок, где есть Быстрый Modbus |
+| 113 | 0x0071 | Holding | RW | u16 | Время перед отправкой ответа на modbus запрос | мс | Только в версиях прошивок, где есть Быстрый Modbus |
+| 114 | 0x0072 | Holding | RW | u16 | Режим непрерывного чтения регистров с зазором | 0 - отключен | Только в версиях прошивок, где есть Быстрый Modbus |
 | 121 | 0x0079 | Input | RO | u16 | Текущее напряжение питания | мВ |  |
 | 122 | 0x007A | Input | RO | u16 | Минимальное напряжение питания с момента загрузки, без усреднения | мВ |  |
 | 125 | 0x007D | Input | RO | u16 | Текущее напряжение питания, без усреднения | мВ |  |

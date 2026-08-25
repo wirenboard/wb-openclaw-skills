@@ -1,12 +1,5 @@
 # https://wiki.wirenboard.com/wiki/WB-REF-U_Modbus_Registers
 
-## Содержание
-
-- 1 Описание
-- 2 Carel 2.1 PJ BASIC 2.2 μRack 2.3 μC2
-- 3 Eliwell 3.1 ID 974 LX 3.2 ID 985 LX 3.3 ID Plus
-- 4 Общие регистры
-
 ## Описание
 
 Регистры сетевой карты WB-REF-U зависят от используемого холодильного контроллера и перечислены в таблицах ниже. Данные в таблицах сгруппированы по функциям.
@@ -21,7 +14,7 @@
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0004 | 4 | discrete | bool | s_pre1 | 1st probe alarm |  |  |  |  |
 | 0x0001 | 1 | discrete | bool | s_pre2 | 2nd probe alarm |  |  |  |  |
@@ -41,17 +34,17 @@
 | 0x0195 | 405 | input | s16 | s_pr1 | Probe 1 reading | 0.1°C/°F | 0 | 0 |  |
 | 0x0199 | 409 | input | s16 | s_pr2 | Probe 2 reading | 0.1°C/°F | 0 | 0 |  |
 | 0x0196 | 406 | input | s16 | s_pr3 | Probe 3 reading | 0.1°C/°F | 0 | 0 |  |
-| 0x0193 | 403 | holdng | s16 | /C1 | Probe 1 offset | 0.1°C/°F | -20 | 20 |  |
-| 0x019C | 412 | holdng | s16 | /C2 | Probe 2 offset | 0.1°C/°F | -20 | 20 |  |
-| 0x019A | 410 | holdng | s16 | St | Set point | 0.1°C/°F |  |  |  |
-| 0x019E | 414 | holdng | s16 | rd | Control differential | 0.1°C/°F | 0 | 19 |  |
-| 0x019F | 415 | holdng | s16 | r1 | Minimum set point allowe | 0.1°C/°F | -50 |  |  |
-| 0x0197 | 407 | holdng | s16 | r2 | Maximum set point allowed | 0.1°C/°F |  | 90 |  |
-| 0x019B | 411 | holdng | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 90 |  |
-| 0x019D | 413 | holdng | s16 | A0 | Alarm and fan differentia | 0.1°C/°F | -20 | 20 |  |
-| 0x0190 | 400 | holdng | s16 | AL | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
-| 0x0198 | 408 | holdng | s16 | AH | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
-| 0x0192 | 402 | holdng | s16 | F1 | Fan control set point | 0.1°C/°F | -50 | 90 |  |
+| 0x0193 | 403 | holding | s16 | /C1 | Probe 1 offset | 0.1°C/°F | -20 | 20 |  |
+| 0x019C | 412 | holding | s16 | /C2 | Probe 2 offset | 0.1°C/°F | -20 | 20 |  |
+| 0x019A | 410 | holding | s16 | St | Set point | 0.1°C/°F |  |  |  |
+| 0x019E | 414 | holding | s16 | rd | Control differential | 0.1°C/°F | 0 | 19 |  |
+| 0x019F | 415 | holding | s16 | r1 | Minimum set point allowe | 0.1°C/°F | -50 |  |  |
+| 0x0197 | 407 | holding | s16 | r2 | Maximum set point allowed | 0.1°C/°F |  | 90 |  |
+| 0x019B | 411 | holding | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 90 |  |
+| 0x019D | 413 | holding | s16 | A0 | Alarm and fan differentia | 0.1°C/°F | -20 | 20 |  |
+| 0x0190 | 400 | holding | s16 | AL | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
+| 0x0198 | 408 | holding | s16 | AH | Absolute/Relative tempera | 0.1°C/°F | -50 | 90 |  |
+| 0x0192 | 402 | holding | s16 | F1 | Fan control set point | 0.1°C/°F | -50 | 90 |  |
 | 0x0007 | 7 | discrete | u16 | s_din1 | Status of digital input 1 |  | 0 | 0 |  |
 | 0x0000 | 0 | discrete | u16 | s_r1 | Compressor relay status |  | 0 | 0 |  |
 | 0x000D | 13 | discrete | u16 | s_r2 | Defrost relay status |  | 0 | 0 |  |
@@ -64,23 +57,29 @@
 | 0x0013 | 19 | coil | u16 | F0 | Fan management |  | 0 | 1 |  |
 | 0x0016 | 22 | coil | u16 | F3 | Fan in defrost |  | 0 | 1 |  |
 | 0x001F | 31 | coil | u16 | s_cONOFF | ON/OFF command |  | 0 | 1 |  |
-| 0x01A6 | 422 | holdng | u16 | c0 | Comp. and fan start delay | Минуты | 0 | 99 |  |
-| 0x01A3 | 419 | holdng | u16 | c2 | Minimum compressor off ti | Минуты | 0 | 99 |  |
-| 0x01AC | 428 | holdng | u16 | d0 | Defrost type |  | 0 | 4 |  |
-| 0x01AA | 426 | holdng | u16 | dI | Interval between defrosts | Часы | 0 | 24 |  |
-| 0x01AE | 430 | holdng | u16 | dP | Maximum defrost duration | Минуты | 1 | 99 |  |
-| 0x01AF | 431 | holdng | u16 | dd | Dripping time after defro | Минуты | 0 | 15 |  |
-| 0x01A7 | 423 | holdng | u16 | Ad | Low and high temperature | Минуты | 0 | 99 |  |
-| 0x01AB | 427 | holdng | u16 | A4 | Third input configuration |  | 0 | 2 |  |
-| 0x01AD | 429 | holdng | u16 | F2 | Fan off with compressor o | 0.1°C/°F | 0 | 2 |  |
-| 0x01A0 | 416 | holdng | u16 | Fd | Post dripping time | Минуты | 0 | 15 |  |
-| 0x01A8 | 424 | holdng | u16 | F4 | Start delay when fan on | Секунды | 1 | 99 |  |
-| 0x01A2 | 418 | holdng | u16 | F5 | Fan on time (with F2=2) | Минуты | 1 | 99 |  |
-| 0x01A1 | 417 | holdng | u16 | F6 | Fan off time (with F2=2) | Минуты | 1 | 99 |  |
+| 0x0191 | 401 | input | u16 | hw_RTC | RTC presence |  | 0 | 1 |  |
+| 0x0194 | 404 | input | u16 | hw_model | Machine model |  | 0 | 255 |  |
+| 0x01A5 | 421 | input | u16 | hw_probe | Probe type NTC/PTC |  | 0 | 1 |  |
+| 0x01A9 | 425 | holding | u16 | PS | Setup parameters password |  |  |  |  |
+| 0x01A6 | 422 | holding | u16 | c0 | Comp. and fan start delay | Минуты | 0 | 99 |  |
+| 0x01A3 | 419 | holding | u16 | c2 | Minimum compressor off ti | Минуты | 0 | 99 |  |
+| 0x01AC | 428 | holding | u16 | d0 | Defrost type |  | 0 | 4 |  |
+| 0x01AA | 426 | holding | u16 | dI | Interval between defrosts | Часы | 0 | 24 |  |
+| 0x01AE | 430 | holding | u16 | dP | Maximum defrost duration | Минуты | 1 | 99 |  |
+| 0x01AF | 431 | holding | u16 | dd | Dripping time after defro | Минуты | 0 | 15 |  |
+| 0x01A7 | 423 | holding | u16 | Ad | Low and high temperature | Минуты | 0 | 99 |  |
+| 0x01AB | 427 | holding | u16 | A4 | Third input configuration |  | 0 | 2 |  |
+| 0x01AD | 429 | holding | u16 | F2 | Fan off with compressor o | 0.1°C/°F | 0 | 2 |  |
+| 0x01A0 | 416 | holding | u16 | Fd | Post dripping time | Минуты | 0 | 15 |  |
+| 0x01A8 | 424 | holding | u16 | F4 | Start delay when fan on | Секунды | 1 | 99 |  |
+| 0x01A2 | 418 | holding | u16 | F5 | Fan on time (with F2=2) | Минуты | 1 | 99 |  |
+| 0x01A1 | 417 | holding | u16 | F6 | Fan off time (with F2=2) | Минуты | 1 | 99 |  |
 | 0x01A4 | 420 | input | s16 | H0 | Serial address |  | 0 | 207 |  |
-=== PJ EASY === Открыть на отдельной странице
+### PJ EASY
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+Открыть на отдельной странице
+
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0007 | 7 | discrete | bool | Dig.input | Digital input status |  |  |  |  |
 | 0x0000 | 0 | discrete | bool | Rel. comp. | Compressor relay status |  |  |  |  |
@@ -109,77 +108,78 @@
 | 0x0199 | 409 | input | s16 | s_pr1 | Probe 1 status | 0.1°C/°F | 0 | 0 |  |
 | 0x0196 | 406 | input | s16 | s_pr2 | Probe 2 status | 0.1°C/°F | 0 | 0 |  |
 | 0x0193 | 403 | input | s16 | s_pr3 | Probe 3 status | 0.1°C/°F | 0 | 0 |  |
-| 0x019C | 412 | holdng | s16 | /C1 | Probe 1 offset | 0.1°C/°F |  | 12 |  |
-| 0x019A | 410 | holdng | s16 | /C2 | Probe 2 offset | 0.1°C/°F |  | 12 |  |
-| 0x019E | 414 | holdng | s16 | /C3 | Probe 3 offset | 0.1°C/°F |  | 12 |  |
-| 0x019F | 415 | holdng | s16 | St | User set point | 0.1°C/°F |  |  |  |
-| 0x0197 | 407 | holdng | s16 | rd | Differential | 0.1°C/°F | 0 | 19 |  |
-| 0x019B | 411 | holdng | s16 | r1 | Minimum set point allowed | 0.1°C/°F | -50 | pk78 |  |
-| 0x019D | 413 | holdng | s16 | r2 | Maximum set point allowed | 0.1°C/°F | pk79 | 150 |  |
-| 0x0190 | 400 | holdng | s16 | r4 | Night-time set point diff | 0.1°C/°F | -50 | 50 |  |
-| 0x0198 | 408 | holdng | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 127 |  |
-| 0x0192 | 402 | holdng | s16 | A0 | Al and fan differential | 0.1°C/°F | -20 | 20 |  |
-| 0x0191 | 401 | holdng | s16 | AL | Low temperature alarm | 0.1°C/°F | -50 | 150 |  |
-| 0x0194 | 404 | holdng | s16 | AH | High temperature alarm | 0.1°C/°F | -50 | 150 |  |
-| 0x01A5 | 421 | holdng | s16 | Ac | Dirty cond Al set point | 0.1°C/°F | -50 | 150 |  |
-| 0x01A9 | 425 | holdng | s16 | AE | Dirty cond Al temp. diff. | 0.1°C/°F | 0.1 | 20 |  |
-| 0x01A6 | 422 | holdng | s16 | F1 | Evap fan control sp | 0.1°C/°F | -50 | 127 |  |
-| 0x01A3 | 419 | holdng | u16 | tc_d | RTC day of the week | День | 1 | 7 |  |
-| 0x01AC | 428 | holdng | u16 | tc_h | RTC hour | Часы | 0 | 23 |  |
-| 0x01AA | 426 | holdng | u16 | tc_m | RTC minutes | Минуты | 0 | 59 |  |
+| 0x019C | 412 | holding | s16 | /C1 | Probe 1 offset | 0.1°C/°F |  | 12 |  |
+| 0x019A | 410 | holding | s16 | /C2 | Probe 2 offset | 0.1°C/°F |  | 12 |  |
+| 0x019E | 414 | holding | s16 | /C3 | Probe 3 offset | 0.1°C/°F |  | 12 |  |
+| 0x019F | 415 | holding | s16 | St | User set point | 0.1°C/°F |  |  |  |
+| 0x0197 | 407 | holding | s16 | rd | Differential | 0.1°C/°F | 0 | 19 |  |
+| 0x019B | 411 | holding | s16 | r1 | Minimum set point allowed | 0.1°C/°F | -50 | pk78 |  |
+| 0x019D | 413 | holding | s16 | r2 | Maximum set point allowed | 0.1°C/°F | pk79 | 150 |  |
+| 0x0190 | 400 | holding | s16 | r4 | Night-time set point diff | 0.1°C/°F | -50 | 50 |  |
+| 0x0198 | 408 | holding | s16 | dt | End defrost temperature | 0.1°C/°F | -50 | 127 |  |
+| 0x0192 | 402 | holding | s16 | A0 | Al and fan differential | 0.1°C/°F | -20 | 20 |  |
+| 0x0191 | 401 | holding | s16 | AL | Low temperature alarm | 0.1°C/°F | -50 | 150 |  |
+| 0x0194 | 404 | holding | s16 | AH | High temperature alarm | 0.1°C/°F | -50 | 150 |  |
+| 0x01A5 | 421 | holding | s16 | Ac | Dirty cond Al set point | 0.1°C/°F | -50 | 150 |  |
+| 0x01A9 | 425 | holding | s16 | AE | Dirty cond Al temp. diff. | 0.1°C/°F | 0.1 | 20 |  |
+| 0x01A6 | 422 | holding | s16 | F1 | Evap fan control sp | 0.1°C/°F | -50 | 127 |  |
+| 0x01A3 | 419 | holding | u16 | tc_d | RTC day of the week | День | 1 | 7 |  |
+| 0x01AC | 428 | holding | u16 | tc_h | RTC hour | Часы | 0 | 23 |  |
+| 0x01AA | 426 | holding | u16 | tc_m | RTC minutes | Минуты | 0 | 59 |  |
 | 0x01AE | 430 | input | u16 | hw_RTC | RTC presence |  | 0 | 1 |  |
 | 0x01AF | 431 | input | u16 | hw_model | Machine model |  | 0 | 255 |  |
 | 0x01A7 | 423 | input | u16 | hw_probe | Probe type NTC/PTC |  | 0 | 1 |  |
-| 0x01AD | 429 | holdng | u16 | /2 | Probe meas. stability |  | 1 | 15 |  |
-| 0x01A0 | 416 | holdng | u16 | /4 | Select display probe |  | 1 | 3 |  |
-| 0x01A8 | 424 | holdng | u16 | r3 | Direct/reverse |  | 0 | 2 |  |
-| 0x01A2 | 418 | holdng | u16 | c0 | Start delay after Pow-on | Минуты | 0 | 100 |  |
-| 0x01A1 | 417 | holdng | u16 | c1 | Delay between starts | Минуты | 0 | 100 |  |
-| 0x01A4 | 420 | holdng | u16 | c2 | Min compressor OFF time | Минуты | 0 | 100 |  |
-| 0x01B5 | 437 | holdng | u16 | c3 | Min compressor ON time | Минуты | 0 | 100 |  |
-| 0x01B9 | 441 | holdng | u16 | c4 | Duty setting time | Минуты | 0 | 100 |  |
-| 0x01B6 | 438 | holdng | u16 | cc | Continuous cycle duration | Часы | 0 | 15 |  |
-| 0x01B3 | 435 | holdng | u16 | c6 | Temp al bypass after c.c. | Часы | 0 | 15 |  |
-| 0x01BC | 444 | holdng | u16 | d0 | Type of defrost |  | 0 | 4 |  |
-| 0x01BA | 442 | holdng | u16 | dI | Defrost interval | Часы |  |  |  |
-| 0x01BE | 446 | holdng | u16 | dP | Maximum defrost duration | Минуты |  |  |  |
-| 0x01BF | 447 | holdng | u16 | d5 | Def delay P-on, En Dig-In | Минуты | 0 | 199 |  |
-| 0x01B7 | 439 | holdng | u16 | dd | Dripping time | Минуты | 0 | 15 |  |
-| 0x01BB | 443 | holdng | u16 | d8 | Alarm off after defrost | Часы | 0 | 15 |  |
-| 0x01BD | 445 | holdng | u16 | Ad | Temperature alarm delay | Минуты |  |  |  |
-| 0x01B0 | 432 | holdng | u16 | A4 | 3rd input conf. |  | 0 | 11 |  |
-| 0x01B8 | 440 | holdng | u16 | A7 | Digital input alarm delay | Минуты | 0 | 199 |  |
-| 0x01B2 | 434 | holdng | u16 | Acd | Dirty cond. alarm delay | Минуты | 0 | 250 |  |
-| 0x01B1 | 433 | holdng | u16 | Fd | Post-dripping timeout | Минуты | 0 | 15 |  |
+| 0x01AB | 427 | holding | u16 | PS | Setup parameters password |  |  |  |  |
+| 0x01AD | 429 | holding | u16 | /2 | Probe meas. stability |  | 1 | 15 |  |
+| 0x01A0 | 416 | holding | u16 | /4 | Select display probe |  | 1 | 3 |  |
+| 0x01A8 | 424 | holding | u16 | r3 | Direct/reverse |  | 0 | 2 |  |
+| 0x01A2 | 418 | holding | u16 | c0 | Start delay after Pow-on | Минуты | 0 | 100 |  |
+| 0x01A1 | 417 | holding | u16 | c1 | Delay between starts | Минуты | 0 | 100 |  |
+| 0x01A4 | 420 | holding | u16 | c2 | Min compressor OFF time | Минуты | 0 | 100 |  |
+| 0x01B5 | 437 | holding | u16 | c3 | Min compressor ON time | Минуты | 0 | 100 |  |
+| 0x01B9 | 441 | holding | u16 | c4 | Duty setting time | Минуты | 0 | 100 |  |
+| 0x01B6 | 438 | holding | u16 | cc | Continuous cycle duration | Часы | 0 | 15 |  |
+| 0x01B3 | 435 | holding | u16 | c6 | Temp al bypass after c.c. | Часы | 0 | 15 |  |
+| 0x01BC | 444 | holding | u16 | d0 | Type of defrost |  | 0 | 4 |  |
+| 0x01BA | 442 | holding | u16 | dI | Defrost interval | Часы |  |  |  |
+| 0x01BE | 446 | holding | u16 | dP | Maximum defrost duration | Минуты |  |  |  |
+| 0x01BF | 447 | holding | u16 | d5 | Def delay P-on, En Dig-In | Минуты | 0 | 199 |  |
+| 0x01B7 | 439 | holding | u16 | dd | Dripping time | Минуты | 0 | 15 |  |
+| 0x01BB | 443 | holding | u16 | d8 | Alarm off after defrost | Часы | 0 | 15 |  |
+| 0x01BD | 445 | holding | u16 | Ad | Temperature alarm delay | Минуты |  |  |  |
+| 0x01B0 | 432 | holding | u16 | A4 | 3rd input conf. |  | 0 | 11 |  |
+| 0x01B8 | 440 | holding | u16 | A7 | Digital input alarm delay | Минуты | 0 | 199 |  |
+| 0x01B2 | 434 | holding | u16 | Acd | Dirty cond. alarm delay | Минуты | 0 | 250 |  |
+| 0x01B1 | 433 | holding | u16 | Fd | Post-dripping timeout | Минуты | 0 | 15 |  |
 | 0x01B4 | 436 | input | u16 | H0 | Serial address |  | 0 | 207 |  |
-| 0x01C5 | 453 | holdng | u16 | H1 | AUX output configuration |  | 0 | 3 |  |
-| 0x01C9 | 457 | holdng | u16 | H2 | Enable keypad |  | 0 | 2 |  |
-| 0x01C6 | 454 | holdng | u16 | H5 | ID code (read-only) |  | 1 | 199 |  |
-| 0x01C3 | 451 | holdng | u16 | EZY | Sel set of default param |  | 0 | 4 |  |
-| 0x01CC | 460 | holdng | u16 | d1d | Defrost time band 1st day | Дни | 0 | 11 |  |
-| 0x01CA | 458 | holdng | u16 | d1h | Time band 1st hour | Часы | 0 | 23 |  |
-| 0x01CE | 462 | holdng | u16 | d1m | Time band 1st minutes | Минуты | 0 | 59 |  |
-| 0x01CF | 463 | holdng | u16 | d2d | Defrost time band 2nd day | Дни | 0 | 11 |  |
-| 0x01C7 | 455 | holdng | u16 | d2h | Time band 2nd hour | Часы | 0 | 23 |  |
-| 0x01CB | 459 | holdng | u16 | d2m | Time band 2nd minutes | Минуты | 0 | 59 |  |
-| 0x01CD | 461 | holdng | u16 | d3d | Defrost time band 3rd day | Дни | 0 | 11 |  |
-| 0x01C0 | 448 | holdng | u16 | d3h | Time band 3rd hour | Часы | 0 | 23 |  |
-| 0x01C8 | 456 | holdng | u16 | d3m | Time band 3rd minutes | Минуты | 0 | 59 |  |
-| 0x01C2 | 450 | holdng | u16 | d4d | Defrost time band 4th day | Дни | 0 | 11 |  |
-| 0x01C1 | 449 | holdng | u16 | d4h | Time band 4th hour | Часы | 0 | 23 |  |
-| 0x01C4 | 452 | holdng | u16 | d4m | Time band 4th minutes | Минуты | 0 | 59 |  |
-| 0x01D5 | 469 | holdng | u16 | nOd | Night time band ON day | Дни | 0 | 11 |  |
-| 0x01D9 | 473 | holdng | u16 | nOh | Night time band ON hour | Часы | 0 | 23 |  |
-| 0x01D6 | 470 | holdng | u16 | nOm | Night time band ON min. | Минуты | 0 | 59 |  |
-| 0x01D3 | 467 | holdng | u16 | nFd | Night time band OFF day | Дни | 0 | 11 |  |
-| 0x01DC | 476 | holdng | u16 | nFh | Night time band OFF hour | Часы | 0 | 23 |  |
-| 0x01DA | 474 | holdng | u16 | nFm | Night time band OFF min | Минуты | 0 | 59 |  |
-| 0x01DE | 478 | holdng | u16 | AOd | AUX time band ON day | Дни | 0 | 11 |  |
-| 0x01DF | 479 | holdng | u16 | AOh | AUX time band ON hour | Часы | 0 | 23 |  |
-| 0x01D7 | 471 | holdng | u16 | AOm | AUX time band ON minutes | Минуты | 0 | 59 |  |
-| 0x01DB | 475 | holdng | u16 | AFd | AUX time band OFF day | Дни | 0 | 11 |  |
-| 0x01DD | 477 | holdng | u16 | AFh | AUX time band OFF hour | Часы | 0 | 23 |  |
-| 0x01D0 | 464 | holdng | u16 | AFm | AUX time band OFF minutes | Минуты | 0 | 59 |  |
+| 0x01C5 | 453 | holding | u16 | H1 | AUX output configuration |  | 0 | 3 |  |
+| 0x01C9 | 457 | holding | u16 | H2 | Enable keypad |  | 0 | 2 |  |
+| 0x01C6 | 454 | holding | u16 | H5 | ID code (read-only) |  | 1 | 199 |  |
+| 0x01C3 | 451 | holding | u16 | EZY | Sel set of default param |  | 0 | 4 |  |
+| 0x01CC | 460 | holding | u16 | d1d | Defrost time band 1st day | Дни | 0 | 11 |  |
+| 0x01CA | 458 | holding | u16 | d1h | Time band 1st hour | Часы | 0 | 23 |  |
+| 0x01CE | 462 | holding | u16 | d1m | Time band 1st minutes | Минуты | 0 | 59 |  |
+| 0x01CF | 463 | holding | u16 | d2d | Defrost time band 2nd day | Дни | 0 | 11 |  |
+| 0x01C7 | 455 | holding | u16 | d2h | Time band 2nd hour | Часы | 0 | 23 |  |
+| 0x01CB | 459 | holding | u16 | d2m | Time band 2nd minutes | Минуты | 0 | 59 |  |
+| 0x01CD | 461 | holding | u16 | d3d | Defrost time band 3rd day | Дни | 0 | 11 |  |
+| 0x01C0 | 448 | holding | u16 | d3h | Time band 3rd hour | Часы | 0 | 23 |  |
+| 0x01C8 | 456 | holding | u16 | d3m | Time band 3rd minutes | Минуты | 0 | 59 |  |
+| 0x01C2 | 450 | holding | u16 | d4d | Defrost time band 4th day | Дни | 0 | 11 |  |
+| 0x01C1 | 449 | holding | u16 | d4h | Time band 4th hour | Часы | 0 | 23 |  |
+| 0x01C4 | 452 | holding | u16 | d4m | Time band 4th minutes | Минуты | 0 | 59 |  |
+| 0x01D5 | 469 | holding | u16 | nOd | Night time band ON day | Дни | 0 | 11 |  |
+| 0x01D9 | 473 | holding | u16 | nOh | Night time band ON hour | Часы | 0 | 23 |  |
+| 0x01D6 | 470 | holding | u16 | nOm | Night time band ON min. | Минуты | 0 | 59 |  |
+| 0x01D3 | 467 | holding | u16 | nFd | Night time band OFF day | Дни | 0 | 11 |  |
+| 0x01DC | 476 | holding | u16 | nFh | Night time band OFF hour | Часы | 0 | 23 |  |
+| 0x01DA | 474 | holding | u16 | nFm | Night time band OFF min | Минуты | 0 | 59 |  |
+| 0x01DE | 478 | holding | u16 | AOd | AUX time band ON day | Дни | 0 | 11 |  |
+| 0x01DF | 479 | holding | u16 | AOh | AUX time band ON hour | Часы | 0 | 23 |  |
+| 0x01D7 | 471 | holding | u16 | AOm | AUX time band ON minutes | Минуты | 0 | 59 |  |
+| 0x01DB | 475 | holding | u16 | AFd | AUX time band OFF day | Дни | 0 | 11 |  |
+| 0x01DD | 477 | holding | u16 | AFh | AUX time band OFF hour | Часы | 0 | 23 |  |
+| 0x01D0 | 464 | holding | u16 | AFm | AUX time band OFF minutes | Минуты | 0 | 59 |  |
 | 0x0004 | 4 | discrete | bool | s_pre1 | 1st probe alarm |  |  |  |  |
 | 0x0001 | 1 | discrete | bool | s_pre2 | 2nd probe alarm |  |  |  |  |
 | 0x0009 | 9 | discrete | bool | s_pre3 | 3rd probe alarm |  |  |  |  |
@@ -199,7 +199,7 @@
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0195 | 405 | input | s16 | LP1 | Probe B4 | 0.1bar |  |  |  |
 | 0x0199 | 409 | input | s16 | HP/LP2 | Probe B1 | 0.1bar/0.1°C |  |  |  |
@@ -378,7 +378,7 @@
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x0227 | 551 | holding | u16 | H10 | Serial address |  | 0 | 200 |  |
 | 0x0012 | 18 | discrete | bool |  | Circuit 1 alarm |  | 0 | 1 |  |
@@ -595,13 +595,507 @@
 | 0x0225 | 549 | holding | u16 | F04 | Max. voltage threshold for Triac |  | F03 | 100 |  |
 | 0x0214 | 532 | holding | u16 | F03 | Min. voltge threshold for Triac |  | 0 | F04 |  |
 | 0x0226 | 550 | holding | u16 | F12 | Triac impulse duration (fan start) | Sec | 0 | 10 |  |
+### μC2SE
+
+Открыть на отдельной странице
+
+Требуется версия прошивки 1.6.0 или выше
+
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0x01F6 | 502 | input | s16 | dtE | Current value of DTE |  | 0 | 0 |  |
+| 0x01F3 | 499 | input | s16 | dC1 | Current value of DTC1 |  | 0 | 0 |  |
+| 0x01FC | 508 | input | s16 | dC2 | Current value of DTC2 |  | 0 | 0 |  |
+| 0x019D | 413 | holding | s16 | A01 | Alarm set point antifreeze/low ambient temperature (air/air) | °C/°F | A07 | A04 |  |
+| 0x0190 | 400 | holding | s16 | A02 | Differential for antifreeze/low ambient temperature alarm (air/air) | °C °F | 3 | 1220 |  |
+| 0x03FD | 1021 | holding | u16 | A03 | Bypass time for antifreeze alarm/low ambient temp. when turning on the unit | s | 0 | 150 |  |
+| 0x0192 | 402 | holding | s16 | A05 | Diff. for antifreeze heater/auxiliary heater | °C/°F | 3 | 500 |  |
+| 0x0004 | 4 | coil | bool | A06 | Auxiliary heater probe | Flag | 0 | 1 |  |
+| 0x0191 | 401 | holding | s16 | A07 | Antifreeze alarm set point limit | °C °F | -400 | 1760 |  |
+| 0x0194 | 404 | holding | s16 | A08 | Auxiliary heater set point in heating mode | °C °F | A01 | r16 |  |
+| 0x01D2 | 466 | holding | s16 | A08 | Antifreeze/support heater set point differential | °C °F | 0 | 200 |  |
+| 0x01A5 | 421 | holding | s16 | A09 | Auxiliary heater differential in heating mode | °C/°F | 3 | 500 |  |
+| 0x03FE | 1022 | holding | u16 | A10 | Antifreeze automatic start up |  | 0 | 3 |  |
+| 0x01D6 | 470 | holding | s16 | A11 | Auxiliary heater 2 set point in heating | °C/°F | A01 | r16 |  |
+| 0x01D1 | 465 | holding | s16 | A11 | Support heater 2 differential in heating | °C/°F | 0 | 200 |  |
+| 0x01E9 | 489 | holding | s16 | A14 | Antifreeze alarm set point from EVD | °C/°F | A07 | A04 |  |
+| 0x03FF | 1023 | holding | u16 | b00 | Config. of probe to be shown on the display | N | 0 | 11 |  |
+| 0x01FA | 506 | input | s16 | b01 | Value read by probe B1 | °C /°F | 0 | 0 |  |
+| 0x01FE | 510 | input | s16 | b02 | Value read by probe B2 | °C /°F | 0 | 0 |  |
+| 0x01FF | 511 | input | s16 | b03 | Value read by probe B3 | °C /°F | 0 | 0 |  |
+| 0x01F7 | 503 | input | s16 | b04 | Value read by probe B4 | °C /°F/Dbar | 0 | 0 |  |
+| 0x01FB | 507 | input | s16 | b05 | Value read by probe B5 | °C /°F | 0 | 0 |  |
+| 0x01FD | 509 | input | s16 | b06 | Value read by probe B6 | °C /°F | 0 | 0 |  |
+| 0x01F0 | 496 | input | s16 | b07 | Value read by probe B7 | °C /°F | 0 | 0 |  |
+| 0x01F8 | 504 | input | s16 | b08 | Value read by probe B8 | °C /°F/Dbar | 0 | 0 |  |
+| 0x01F2 | 498 | input | s16 | b09 | Driver 1 evaporator temperature | °C /°F | 0 | 0 |  |
+| 0x01F1 | 497 | input | s16 | b10 | Driver 1 evaporator pressure | Dbar | 0 | 0 |  |
+| 0x01F4 | 500 | input | s16 | b11 | Driver 1 superheating | °C /°F | 0 | 0 |  |
+| 0x0205 | 517 | input | s16 | b12 | Driver 1 saturation temperature | °C /°F | 0 | 0 |  |
+| 0x0209 | 521 | input | s16 | b13 | Driver 1 valve position | % | 0 | 1000 |  |
+| 0x0206 | 518 | input | s16 | b14 | Driver 2 evaporator temperature | °C /°F | 0 | 0 |  |
+| 0x0203 | 515 | input | s16 | b15 | Driver 2 evaporator pressure | Dbar | 0 | 0 |  |
+| 0x020C | 524 | input | s16 | b16 | Driver 2 superheating | °C /°F | 0 | 0 |  |
+| 0x020A | 522 | input | s16 | b17 | Driver 2 saturation temperature | °C /°F | 0 | 0 |  |
+| 0x020E | 526 | input | s16 | b18 | Driver 2 valve position | % | 0 | 1000 |  |
+| 0x020F | 527 | input | s16 | b19 | Temp. probe at the outlet of the external coil c1 | °C /°F | 0 | 0 |  |
+| 0x0207 | 519 | input | s16 | b20 | Temp. probe at the outlet of the external coil c12 | °C /°F | 0 | 0 |  |
+| 0x0400 | 1024 | holding | u16 | c01 | Minimum on time | s | 0 | 999 |  |
+| 0x0401 | 1025 | holding | u16 | c02 | Minimum off time | s | 0 | 999 |  |
+| 0x0402 | 1026 | holding | u16 | c03 | Delay between 2 starts of the same compressor | s | 0 | 999 |  |
+| 0x0403 | 1027 | holding | u16 | c04 | Delay between starts of the 2 compressors | s | 0 | 999 |  |
+| 0x0404 | 1028 | holding | u16 | c05 | Delay between 2 shut-downs of the 2 compressors | s | 0 | 999 |  |
+| 0x0405 | 1029 | holding | u16 | c06 | Delay at start-up | s | 0 | 999 |  |
+| 0x0406 | 1030 | holding | u16 | c07 | Delay in switching on the compressor after switching on the pump/inlet | s | 0 | 999 |  |
+| 0x0407 | 1031 | holding | u16 | c08 | Delay in switching OFF the compressor after switching OFF the pump/ | min | 0 | 150 |  |
+| 0x0408 | 1032 | holding | u16 | c09 | Maximum compressor operating time in tandem | min | 0 | 60 |  |
+| 0x020B | 523 | input | s16 | c10 | Compressor 1 timer | 100 hours | 0 | 8000 |  |
+| 0x020D | 525 | input | s16 | c11 | Compressor 2 timer | 100 hours | 0 | 8000 |  |
+| 0x0200 | 512 | input | s16 | c12 | Compressor 3 timer | 100 hours | 0 | 8000 |  |
+| 0x0208 | 520 | input | s16 | c13 | Compressor 4 timer | 100 hours | 0 | 8000 |  |
+| 0x0409 | 1033 | holding | u16 | c14 | Operation timer threshold | 100 hours | 0 | 100 |  |
+| 0x0202 | 514 | input | s16 | c15 | Hour counter evaporator pump/fan 1 | 100 hours | 0 | 8000 |  |
+| 0x0201 | 513 | input | s16 | c16 | Hour counter condenser backup pump/fan 2 | 100 hours | 0 | 8000 |  |
+| 0x040A | 1034 | holding | u16 | c17 | Minimum time between 2 pump starts | min | 0 | 150 |  |
+| 0x040B | 1035 | holding | u16 | c18 | Minimum pump ON time | min | 0 | 15 |  |
+| 0x0003 | 3 | coil | bool | F01 | Enable Fan output | Flag | 0 | 1 |  |
+| 0x0417 | 1047 | holding | u16 | F02 | Fan operating mode | Int | 0 | 3 |  |
+| 0x0418 | 1048 | holding | u16 | F03 | Min. voltage threshold for Triac | step | 0 | F04 |  |
+| 0x0419 | 1049 | holding | u16 | F04 | Max. voltage threshold for Triac | step | F03 | 100 |  |
+| 0x01AF | 431 | holding | s16 | F05 | Speed temp. set point in Cooling mode | °C/°F | -400 | 1760 |  |
+| 0x01AB | 427 | holding | s16 | F06 | Differential value for max. speed Cooling | °C/°F | 0 | 500 |  |
+| 0x01A0 | 416 | holding | s16 | F07 | Fan shut-down differential in Cooling mode | °C/°F | 0 | 500 |  |
+| 0x01AD | 429 | holding | s16 | Fan | shut-down pressure in Cooling mode | Dbar | 0 | F05 |  |
+| 0x041B | 1051 | holding | u16 | F12 | Triac impulse duration (fan start) | s | 0 | 10 |  |
+| 0x0442 | 1090 | holding | u16 | F14 | Fan with high condensing temperature when starting |  | 0 | 999 |  |
+| 0x043C | 1084 | holding | u16 | F15 | Low noise activation |  | 0 | 1 |  |
+| 0x01B6 | 438 | holding | s16 | F16 | Low noise diff. in cooling | °C/°F/bar | 0 | 500 |  |
+| 0x041D | 1053 | holding | u16 | H01 | Unit model | Flag | 2 | 4 |  |
+| 0x000F | 15 | coil | bool | H02 | Number of condensers | Flag | 0 | 1 |  |
+| 0x000A | 10 | coil | bool | H03 | Number of evaporators | Flag | 0 | 1 |  |
+| 0x041E | 1054 | holding | u16 | H04 | Number of compressors per circuit | Flag | 0 | 5 |  |
+| 0x041F | 1055 | holding | u16 | H05 | Pump/outlet fan (Air/Air) mode (output N2) | Flag | 0 | 3 |  |
+| 0x000E | 14 | coil | bool | H06 | Cooling/Heating digital input | Flag | 0 | 1 |  |
+| 0x0002 | 2 | coil | bool | H07 | ON/OFF digital input | Flag | 0 | 1 |  |
+| 0x0420 | 1056 | holding | u16 | H08 | µC2 network configuration | Flag | 0 | 7 |  |
+| 0x0005 | 5 | coil | bool | H09 | Lock keypad | Flag | 0 | 1 |  |
+| 0x0421 | 1057 | holding | u16 | H10 | Serial address |  | 1 | 200 |  |
+| 0x0422 | 1058 | holding | u16 | H11 | Output modes (see Table 5.3 and following pag. 56) | Int | 0 | 12 |  |
+| 0x0423 | 1059 | holding | u16 | H12 | Capacity-control and reversing valve logic | Flag | 0 | 3 |  |
+| 0x0017 | 23 | coil | bool | H13 | Activate pump down |  | 0 | 1 |  |
+| 0x01BC | 444 | holding | s16 | H14 | Minimum pump down pressure | Dbar | 0 | 500 |  |
+| 0x0424 | 1060 | holding | u16 | H15 | Maximum pump down time | s | 0 | 180 |  |
+| 0x0425 | 1061 | holding | u16 | H21 | Second pump function | int | 0 | 4 |  |
+| 0x0010 | 16 | coil | bool | H22 | Disable load default values | Flag | 0 | 1 |  |
+| 0x0006 | 6 | coil | bool | H23 | Enable Modbus® | Flag | 0 | 1 |  |
+| 0x0463 | 1123 | holding | u16 | H24 | Set the mode of high temperature alarm | Flag | 0 | 3 |  |
+| 0x001C | 28 | coil | bool | H25 | Hot as bypass function enable | Flag | 0 | 1 |  |
+| 0x0013 | 19 | coil | bool | H26 | Special stand by mode enable | Flag | 0 | 1 |  |
+| 0x03E8 | 1000 | holding | u16 | H99 | Software version, Driver 2 | Int | 0 | 999 |  |
+| 0x03E9 | 1001 | holding | u16 | H98 | Software version, Driver 1 | Int | 0 | 999 |  |
+| 0x03EA | 1002 | holding | u16 | H97 | Expansion software version | Int | 0 | 999 |  |
+| 0x03EB | 1003 | holding | u16 | H96 | Software version (displayed when powering up the | Int | 0 | 999 |  |
+| 0x047C | 1148 | holding | u16 | H95 | I/O board software version | Int | 0 | 999 |  |
+| 0x0426 | 1062 | holding | u16 | P01 | Flow switch alarm delay when starting the pump | s | 0 | 150 |  |
+| 0x0427 | 1063 | holding | u16 | P02 | Flow switch alarm delay during steady operation | s | 0 | 120 |  |
+| 0x0428 | 1064 | holding | u16 | P03 | Low pressure alarm delay at compressor start-up | s | 0 | 200 |  |
+| 0x0429 | 1065 | holding | u16 | P04 | Enable compressor capacity-control with high pressure | Flag | 0 | 3 |  |
+| 0x042A | 1066 | holding | u16 | P05 | Alarm reset | Flag | 0 | 6 |  |
+| 0x042B | 1067 | holding | u16 | P07 | Low pressure alarm with pressure probe: 0= Disabled; 1= Enabled | Flag | 0 | 1 |  |
+| 0x042C | 1068 | holding | u16 | P08 | Digital input 1 selection | Int | 0 | 23 |  |
+| 0x042D | 1069 | holding | u16 | P09 | Digital input 2 selection | Int | 0 | 23 |  |
+| 0x042E | 1070 | holding | u16 | P10 | Digital input 6 selection | Int | 0 | 23 |  |
+| 0x042F | 1071 | holding | u16 | P11 | Digital input 7 selection | Int | 0 | 23 |  |
+| 0x0430 | 1072 | holding | u16 | P12 | Digital input 10 selection | Int | 0 | 23 |  |
+| 0x0431 | 1073 | holding | u16 | P13 | Configuration of B4 as P8 if /4=1 (digital input) | Int | 0 | 23 |  |
+| 0x0432 | 1074 | holding | u16 | P14 | Configuration of B8 as /8=1 (digital input) | Int | 0 | 23 |  |
+| 0x0433 | 1075 | holding | u16 | P15 | Select low pressure alarm | Flag | 0 | 1 |  |
+| 0x01BA | 442 | holding | s16 | P16 | High temperature alarm set | °C/°F | -400 | 1760 |  |
+| 0x0434 | 1076 | holding | u16 | P17 | High temperature alarm delay at start-up | s | 0 | 250 |  |
+| 0x01BE | 446 | holding | s16 | P18 | High pressure alarm set from transducer | Dbar | P33 | 999 |  |
+| 0x01BF | 447 | holding | s16 | P19 | System low temperature alarm set point | °C/°F | -400 | 1760 |  |
+| 0x0018 | 24 | coil | bool | P20 | Enable system start-up protection: 0= Disabled; 1= Enabled | Flag | 0 | 1 |  |
+| 0x0009 | 9 | coil | bool | P21 | Alarm relay output logic: 0= normally de-activated; 1= normally activated |  | 0 | 1 |  |
+| 0x043D | 1085 | holding | u16 | P22 | Low pressure alarm delay at start-up | s | 0 | 200 |  |
+| 0x043E | 1086 | holding | u16 | P23 | Low pressure alarm delay at compressor start-up in defrost | s | 0 | 999 |  |
+| 0x001B | 27 | coil | bool | P24 | Deactivate compressors with HP and LP capacity-control |  | 0 | 1 |  |
+| 0x0453 | 1107 | holding | u16 | P25 | Select digital output 2 | Int | 0 | 11 |  |
+| 0x0454 | 1108 | holding | u16 | P26 | Select digital output 3 | Int | 0 | 11 |  |
+| 0x0455 | 1109 | holding | u16 | P27 | Select digital output 4 | Int | 0 | 11 |  |
+| 0x0456 | 1110 | holding | u16 | P28 | Select digital output 5 | Int | 0 | 11 |  |
+| 0x0457 | 1111 | holding | u16 | P29 | Select digital output 7 | Int | 0 | 12 |  |
+| 0x0458 | 1112 | holding | u16 | P30 | Select digital output 8 | Int | 0 | 12 |  |
+| 0x0459 | 1113 | holding | u16 | P31 | Select digital output 9 | Int | 0 | 12 |  |
+| 0x045A | 1114 | holding | u16 | P32 | Select digital output 10 | Int | 0 | 12 |  |
+| 0x01D0 | 464 | holding | s16 | P33 | Low pressure alarm threshold | Dbar | 0 | P18 |  |
+| 0x0461 | 1121 | holding | u16 | P34 | Select digital input 5 | Int | 0 | 23 |  |
+| 0x0011 | 17 | coil | bool | P35 | Mute alarm with “mute“ button: 0= no; 1= yes |  | 0 | 1 |  |
+| 0x0019 | 25 | coil | bool | P36 | Type of high pressure alarm management |  | 0 | 1 |  |
+| 0x0471 | 1137 | holding | u16 | P37 | Select digital input 11 | Int | 0 | 10 |  |
+| 0x0472 | 1138 | holding | u16 | P38 | Select digital input 12 | Int | 0 | 10 |  |
+| 0x0473 | 1139 | holding | u16 | P39 | Select digital input 13 | Int | 0 | 10 |  |
+| 0x0474 | 1140 | holding | u16 | P40 | Select digital input 14 | Int | 0 | 10 |  |
+| 0x0475 | 1141 | holding | u16 | P41 | Select digital input 15 | Int | 0 | 10 |  |
+| 0x0476 | 1142 | holding | u16 | P42 | Select digital output 11 | Int | 0 | 18 |  |
+| 0x0477 | 1143 | holding | u16 | P43 | Select digital output 12 | Int | 0 | 18 |  |
+| 0x0478 | 1144 | holding | u16 | P44 | Select digital output 13 | Int | 0 | 18 |  |
+| 0x0479 | 1145 | holding | u16 | P45 | Select digital output 14 | Int | 0 | 18 |  |
+| 0x047A | 1146 | holding | u16 | P46 | Select digital output 15 | Int | 0 | 18 |  |
+| 0x01B7 | 439 | holding | s16 | r01 | Cooling set point | °C/°F | r13 | r14 |  |
+| 0x01BB | 443 | holding | s16 | r02 | Cooling differential | °C/°F | 1 | 500 |  |
+| 0x0435 | 1077 | holding | u16 | r05 | Compressor rotation | Flag | 0 | 3 |  |
+| 0x0436 | 1078 | holding | u16 | r06 | Type of compressor control | Flag | 0 | 4 |  |
+| 0x01B8 | 440 | holding | s16 | r07 | Dead zone differential | °C/°F | 1 | 500 |  |
+| 0x0437 | 1079 | holding | u16 | r08 | Maximum control output activation time | s | 0 | 999 |  |
+| 0x0438 | 1080 | holding | u16 | r09 | Minimum control output activation time | s | 0 | 999 |  |
+| 0x0439 | 1081 | holding | u16 | r10 | Maximum control output deactivation time | s | 0 | 999 |  |
+| 0x043A | 1082 | holding | u16 | r11 | Minimum control output deactivation time | s | 0 | 999 |  |
+| 0x01B2 | 434 | holding | s16 | r12 | Compressor deactivation differential | °C/°F | 0 | 500 |  |
+| 0x01B1 | 433 | holding | s16 | r13 | Minimum set point in Cooling | °C/°F | -400 | r14 |  |
+| 0x01B4 | 436 | holding | s16 | r14 | Max. Cooling set point | °C/°F | r13 | 1760 |  |
+| 0x01C6 | 454 | holding | s16 | r17 | Cooling compensation constant |  | -50 | 50 |  |
+| 0x01C3 | 451 | holding | s16 | r18 | Maximum distance from the set point | °C/°F | 3 | 200 |  |
+| 0x01CC | 460 | holding | s16 | r19 | Start compensation temperature in cooling mode | °C/°F | -400 | 1760 |  |
+| 0x01CA | 458 | holding | s16 | r20 | Start compensation temperature in heating mode | °C/°F | -400 | 1760 |  |
+| 0x01CE | 462 | holding | s16 | r21 | Second cooling set point from external contact | °C/°F | r13 | r14 |  |
+| 0x01D5 | 469 | holding | s16 | r25 | Outside temp set point to stop compressors | °C/°F | -400 | 800 |  |
+| 0x043F | 1087 | holding | u16 | r27 | Enable accumulation vessel suppression | Flag | 0 | 3 |  |
+| 0x0440 | 1088 | holding | u16 | r28 | Min. compressor running time for low load/damper travel time | s | 0 | 999 |  |
+| 0x01CB | 459 | holding | s16 | r29 | Chiller low load differential/freecooling differential | °C/°F | 10 | 500 |  |
+| 0x01CD | 461 | holding | s16 | r30 | Heat pump low load differential/freeheating differential | °C/°F | 10 | 500 |  |
+| 0x0460 | 1120 | holding | u16 | r43 | Heater set point |  | 0 | 7 |  |
+| 0x01E3 | 483 | holding | s16 | r45 | Maximum value of calculated set point in relative regulation | °C/°F | r46 | 1760 |  |
+| 0x01EC | 492 | holding | s16 | r46 | Minimum value of calculated set point in relative regulation | °C/°F | -400 | r45 |  |
+| 0x01EA | 490 | holding | s16 | r47 | Set point for relative regulation | °C/°F | -400 | 1760 |  |
+| 0x01EE | 494 | holding | s16 | r48 | Differential for relative regulation | °C/°F | 0 | 500 |  |
+| 0x0468 | 1128 | holding | u16 | t01 | RTC hours | h | 0 | 23 |  |
+| 0x0469 | 1129 | holding | u16 | t02 | RTC minutes | min | 0 | 59 |  |
+| 0x046A | 1130 | holding | u16 | t03 | RTC day | g | 1 | 31 |  |
+| 0x046B | 1131 | holding | u16 | t04 | RTC month | mesi | 1 | 12 |  |
+| 0x046C | 1132 | holding | u16 | t05 | RTC year | anni | 0 | 99 |  |
+| 0x0443 | 1091 | holding | u16 | t06 | Start hours for 2nd set point in cooling | h | 0 | 23 |  |
+| 0x0444 | 1092 | holding | u16 | t07 | Start minutes for 2nd set point in cooling | min | 0 | 59 |  |
+| 0x0445 | 1093 | holding | u16 | t08 | End hours for 2nd set point in cooling | h | 0 | 23 |  |
+| 0x0446 | 1094 | holding | u16 | t09 | End minutes for 2nd set point in cooling | min | 0 | 59 |  |
+| 0x044A | 1098 | holding | u16 | t13 | End minutes for 2nd set point in heating | min | 0 | 59 |  |
+| 0x044B | 1099 | holding | u16 | t14 | Start hours for 2nd low-noise in cooling | h | 0 | 23 |  |
+| 0x044C | 1100 | holding | u16 | t15 | Start minutes for 2nd low-noise in cooling | min | 0 | 59 |  |
+| 0x044D | 1101 | holding | u16 | t16 | End hours for 2nd low-noise in cooling | h | 0 | 23 |  |
+| 0x044E | 1102 | holding | u16 | t17 | End minutes for 2nd low-noise in cooling | min | 0 | 59 |  |
+| 0x047B | 1147 | holding | u16 |  | Show machine parameters (communication & SV CAREL) |  | 0 | 250 |  |
+| 0x002C | 44 | discrete | bool |  | Circuit 1 alarm |  | 0 | 1 |  |
+| 0x0023 | 35 | discrete | bool |  | Circuit 2 alarm |  | 0 | 1 |  |
+| 0x0026 | 38 | discrete | bool |  | EVD valve 1 alarm |  | 0 | 1 |  |
+| 0x002F | 47 | discrete | bool |  | EVD valve 2 alarm |  | 0 | 1 |  |
+| 0x002A | 42 | discrete | bool |  | General alarm |  | 0 | 1 |  |
+| 0x002E | 46 | discrete | bool |  | Probe alarm |  | 0 | 1 |  |
+| 0x0022 | 34 | discrete | bool |  | Compressor warning |  | 0 | 1 |  |
+| 0x0025 | 37 | discrete | bool |  | EVD 1 warning |  | 0 | 1 |  |
+| 0x0037 | 55 | discrete | bool |  | EVD 2 warning |  | 0 | 1 |  |
+| 0x0030 | 48 | discrete | bool |  | General warning |  | 0 | 1 |  |
+| 0x003D | 61 | discrete | bool |  | Temperature warning |  | 0 | 1 |  |
+| 0x0038 | 56 | discrete | bool |  | Fan warning |  | 0 | 1 |  |
+| 0x004A | 74 | discrete | bool |  | DTE/DTC alarm |  | 0 | 1 |  |
+| 0x003B | 59 | discrete | bool |  | Digital input 1 |  | 0 | 1 |  |
+| 0x0034 | 52 | discrete | bool |  | Digital input 2 |  | 0 | 1 |  |
+| 0x0031 | 49 | discrete | bool |  | Digital input 3 |  | 0 | 1 |  |
+| 0x0039 | 57 | discrete | bool |  | Digital input 4 |  | 0 | 1 |  |
+| 0x003C | 60 | discrete | bool |  | Digital input 5 |  | 0 | 1 |  |
+| 0x0033 | 51 | discrete | bool |  | Digital input B4 |  | 0 | 1 |  |
+| 0x0036 | 54 | coil | bool |  | Digital output 1 |  | 0 | 1 |  |
+| 0x003F | 63 | coil | bool |  | Digital output 2 |  | 0 | 1 |  |
+| 0x003A | 58 | coil | bool |  | Digital output 3 |  | 0 | 1 |  |
+| 0x003E | 62 | coil | bool |  | Digital output 4 |  | 0 | 1 |  |
+| 0x0032 | 50 | coil | bool |  | Digital output 5 |  | 0 | 1 |  |
+| 0x0035 | 53 | coil | bool |  | Standby/On status |  | 0 | 1 |  |
+| 0x0047 | 71 | coil | bool |  | Heating/Cooling status: |  | 0 | 1 |  |
+| 0x03EC | 1004 | holding | u16 |  | Gain constant for probe 1 calibration |  | 0 | 8000 |  |
+| 0x03ED | 1005 | holding | u16 |  | Gain constant for probe 2 calibration |  | 0 | 8000 |  |
+| 0x03EE | 1006 | holding | u16 |  | Gain constant for probe 3 calibration |  | 0 | 8000 |  |
+| 0x03EF | 1007 | holding | u16 |  | Gain constant for probe 4 calibration |  | 0 | 8000 |  |
+| 0x047D | 1149 | holding | u16 |  | Offset constant for pressure probe calibration |  | 0 | 16000 |  |
+| 0x03F0 | 1008 | holding | s16 |  | Offset constant for probe 1 calibration |  | -8000 | 8000 |  |
+| 0x03F1 | 1009 | holding | s16 |  | Offset constant for probe 2 calibration |  | -8000 | 8000 |  |
+| 0x03F2 | 1010 | holding | s16 |  | Offset constant for probe 3 calibration |  | -8000 | 8000 |  |
+| 0x03F3 | 1011 | holding | s16 |  | Offset constant for probe 4 calibration |  | -8000 | 8000 |  |
+| 0x047E | 1150 | holding | s16 |  | Gain constant for pressure probe calibration |  | -8000 | 8000 |  |
+| 0x047F | 1151 | holding | u16 |  | Compressor 1 operating hours |  | 0 | 8000 |  |
+| 0x0480 | 1152 | holding | u16 |  | Compressor 2 operating hours |  | 0 | 8000 |  |
+| 0x0481 | 1153 | holding | u16 |  | Compressor 3 operating hours |  | 0 | 8000 |  |
+| 0x0482 | 1154 | holding | u16 |  | Compressor 4 operating hours |  | 0 | 8000 |  |
+| 0x0483 | 1155 | holding | u16 |  | Compressor pump operating hours |  | 0 | 8000 |  |
+| 0x0484 | 1156 | holding | u16 |  | Evaporator pump operating hours |  | 0 | 8000 |  |
+| 0x0040 | 64 | discrete | bool |  | Digital input 6 |  | 0 | 1 |  |
+| 0x004D | 77 | discrete | bool |  | Digital input 7 |  | 0 | 1 |  |
+| 0x0048 | 72 | discrete | bool |  | Digital input 8 |  | 0 | 1 |  |
+| 0x004B | 75 | discrete | bool |  | Digital input 9 |  | 0 | 1 |  |
+| 0x0044 | 68 | discrete | bool |  | Digital input 10 |  | 0 | 1 |  |
+| 0x0041 | 65 | discrete | bool |  | Digital input B8 |  | 0 | 1 |  |
+| 0x0049 | 73 | coil | bool |  | Digital output 6 |  | 0 | 1 |  |
+| 0x004C | 76 | coil | bool |  | Digital output 7 |  | 0 | 1 |  |
+| 0x0043 | 67 | coil | bool |  | Digital output 8 |  | 0 | 1 |  |
+| 0x0046 | 70 | coil | bool |  | Digital output 9 |  | 0 | 1 |  |
+| 0x004F | 79 | coil | bool |  | Digital output 10 |  | 0 | 1 |  |
+| 0x0045 | 69 | discrete | bool |  | Digital input 11 |  | 0 | 1 |  |
+| 0x0057 | 87 | discrete | bool |  | Digital input 12 |  | 0 | 1 |  |
+| 0x0050 | 80 | discrete | bool |  | Digital input 13 |  | 0 | 1 |  |
+| 0x005D | 93 | discrete | bool |  | Digital input 14 |  | 0 | 1 |  |
+| 0x0058 | 88 | discrete | bool |  | Digital input 15 |  | 0 | 1 |  |
+| 0x005B | 91 | discrete | bool |  | Digital input B12 |  | 0 | 1 |  |
+| 0x0054 | 84 | coil | bool |  | Digital output 11 |  | 0 | 1 |  |
+| 0x0051 | 81 | coil | bool |  | Digital output 12 |  | 0 | 1 |  |
+| 0x0059 | 89 | coil | bool |  | Digital output 13 |  | 0 | 1 |  |
+| 0x005C | 92 | coil | bool |  | Digital output 14 |  | 0 | 1 |  |
+| 0x0053 | 83 | coil | bool |  | Digital output 15 |  | 0 | 1 |  |
+| 0x03F4 | 1012 | holding | u16 |  | Password to control outputs from the supervisor |  | 0 | 8000 |  |
+| 0x046D | 1133 | holding | u16 |  | Defrost status |  | 0 | 255 |  |
+| 0x046E | 1134 | holding | u16 |  | Controls from the UAD: |  | 0 | 1023 |  |
+| 0x046F | 1135 | holding | u16 |  | Signals to the µAD |  | 0 | 255 |  |
+| 0x01F9 | 505 | input | s16 |  | DTE value saved in EEPROM |  | 0 | 0 |  |
+| 0x01F5 | 501 | input | s16 |  | Internal set point compensated in the event of autotuning |  | 0 | 0 |  |
+| 0x01E1 | 481 | holding | s16 |  | Ambient set point (from µAD) |  | -400 | 1760 |  |
+| 0x01E4 | 484 | holding | s16 |  | Set point variation from µAM (µedronic) |  | -100 | 100 |  |
+| 0x01E2 | 482 | holding | s16 |  | Differential for the ambient set point |  | -100 | 100 |  |
+| 0x0470 | 1136 | holding | u16 |  | Controls by the µAD from save |  | 0 | 32767 |  |
+| 0x0467 | 1127 | holding | u16 |  | Active alarm signal: |  | 0 | 32767 |  |
+| 0x0215 | 533 | holding | s16 |  | Terminal humidity probe (per terminal µAD) |  | 0 | 1000 |  |
+| 0x004E | 78 | coil | bool |  | Reset alarms |  | 0 | 1 |  |
+| 0x0042 | 66 | discrete | bool |  | Digital input B |  | 0 | 1 |  |
+| 0x001D | 29 | coil | bool |  | Compatibility with the test |  | 0 | 1 |  |
+| 0x0014 | 20 | discrete | bool |  | Dummy digital |  | 0 | 0 |  |
+| 0x0462 | 1122 | holding | u16 |  | Dummy integer |  | 0 | 0 |  |
+| 0x021C | 540 | input | s16 |  | Dummy analog |  | 0 | 0 |  |
+### IR33
+
+Открыть на отдельной странице
+
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0x01A8 | 424 | holding | s16 | Ac | Condenser high temperature alarm threshold | °C/°F | 0 | 200 |  |
+| 0x001F | 31 | discrete | bool | s_EF | Operation parameter eeprom alarm |  | 0 | 1 |  |
+| 0x0016 | 22 | discrete | bool | s_EE | Control parameter eeprom alarm |  | 0 | 1 |  |
+| 0x0005 | 5 | coil | bool | s_HI | High Temperature Alarm |  | 0 | 1 |  |
+| 0x0002 | 2 | coil | bool | s_LO | Low Temperature Alarm |  | 0 | 1 |  |
+| 0x000C | 12 | discrete | bool | s_re | Alarm virtual probe fault |  | 0 | 1 |  |
+| 0x0196 | 406 | input | s16 | s_pre | Virtual probe value | °C/°F | 0 | 0 |  |
+| 0x01BC | 444 | holding | s16 | Hdh | Trim heater offset |  |  |  |  |
+| 0x0022 | 34 | coil | bool | dC | Time basis for defrost |  | 0 | 1 |  |
+| 0x0047 | 71 | coil | bool | dC1 | Time base for alarm delay time |  |  |  |  |
+| 0x01E5 | 485 | holding | s16 | d6 | Display locked during defrost |  | 0 | 2 |  |
+| 0x01FE | 510 | holding | s16 | H6 | Key block |  | 0 | 255 |  |
+| 0x019D | 413 | holding | s16 | /c1 | Probe 1 calibration | °C/°F | -20 | 20 |  |
+| 0x0190 | 400 | holding | s16 | /c2 | Probe 2 calibration | °C/°F | -20 | 20 |  |
+| 0x0198 | 408 | holding | s16 | /c3 | Probe 3 calibration | °C/°F | -20 | 20 |  |
+| 0x0192 | 402 | holding | s16 | /c4 | Probe 4 calibration | °C/°F | -20 | 20 |  |
+| 0x0191 | 401 | holding | s16 | /c5 | Probe 5 calibration | °C/°F | -20 | 20 |  |
+| 0x01FC | 508 | holding | s16 | H3 | Code to enable remote control |  | 0 | 255 |  |
+| 0x01E7 | 487 | holding | s16 | A4 | Digital input 1 configuration |  | 0 | 12 |  |
+| 0x01EB | 491 | holding | s16 | A5 | Digital input 2 configuration |  | 0 | 12 |  |
+| 0x01CD | 461 | holding | s16 | /A2 | Probe 2 configuration |  | 0 | 3 |  |
+| 0x01C0 | 448 | holding | s16 | /A3 | Probe 3 configuration |  | 0 | 3 |  |
+| 0x01C8 | 456 | holding | s16 | /A4 | Probe 4 configuration |  | 0 | 3 |  |
+| 0x01C2 | 450 | holding | s16 | /A5 | Probe 5 configuration |  | 0 | 3 |  |
+| 0x002C | 44 | coil | bool | /6 | Decimal point (0 =YES, 1 =NO) |  | 0 | 1 |  |
+| 0x01EC | 492 | holding | s16 | d12 | Advanced defrosts |  | 0 | 3 |  |
+| 0x0012 | 18 | discrete | bool |  | Defrost status |  | 0 | 1 |  |
+| 0x01EF | 495 | holding | s16 | Ad | Delay alarm low and high temperature | min | 0 | 250 |  |
+| 0x01DB | 475 | holding | s16 | c11 | Second compressor start-up delay | Sec | 0 | 250 |  |
+| 0x01A2 | 418 | holding | s16 | AE | Differential alarm condencer high temp. | °C/°F | 0.1 | 20 |  |
+| 0x01AB | 427 | holding | s16 | A0 | Alarm and fan differential | °C/°F | 0.1 | 20 |  |
+| 0x01B6 | 438 | holding | s16 | rr | Differential in reverse mode with dead band |  |  |  |  |
+| 0x01B5 | 437 | holding | s16 | F5 | Differential of start condenser fan |  | 0.1 | 20 |  |
+| 0x003B | 59 | coil | bool | H4 | Disable buzzer |  | 0 | 1 |  |
+| 0x01F3 | 499 | holding | s16 | H2 | Disable keyboard/IR |  | 0 | 6 |  |
+| 0x01E9 | 489 | holding | s16 | dd | Dripping time after defrost | min | 0 | 15 |  |
+| 0x01DA | 474 | holding | s16 | cc | Continuous cycle duration | hour | 0 | 15 |  |
+| 0x01D2 | 466 | holding | s16 | dP2 | Maximum defrost duration of aux. evaporator | min | 1 | 250 |  |
+| 0x01EA | 490 | holding | s16 | dn | Duration nominal defrost |  | 1 | 100 |  |
+| 0x01DC | 476 | holding | s16 | c4 | Duty setting | min | 0 | 100 |  |
+| 0x0037 | 55 | coil | bool | A8 | Enable Ed1 and Ed2 alarms |  | 0 | 1 |  |
+| 0x0026 | 38 | coil | bool | c9 | Enable auto-start operation in PD |  | 0 | 1 |  |
+| 0x002A | 42 | coil | bool | d4 | Defrost at power on |  | 0 | 1 |  |
+| 0x0023 | 35 | coil | bool | r5 | Enable temperature monitoring |  | 0 | 1 |  |
+| 0x01DE | 478 | holding | s16 | c6 | Alarm cut-out after cc | hour | 0 | 15 |  |
+| 0x01E6 | 486 | holding | s16 | d8 | Alarm cut-out after defrost | hour | 0 | 15 |  |
+| 0x019C | 412 | input | s16 | s_pr2 | Probe 2 value | °C/°F | 0 | 0 |  |
+| 0x01C7 | 455 | holding | s16 | /tE | Display on external terminal |  | 0 | 6 |  |
+| 0x0038 | 56 | coil | bool | F3 | Fans on defrost |  | 0 | 1 |  |
+| 0x0214 | 532 | holding | s16 | td1_d | Defrost first time band (day) | day | 0 | 11 |  |
+| 0x0229 | 553 | holding | s16 | td1_m | Defrost first time band (min) | min | 0 | 59 |  |
+| 0x0225 | 549 | holding | s16 | td1_h | Defrost first time band (hours) | hour | 0 | 23 |  |
+| 0x0226 | 550 | holding | s16 | td2_d | Defrost second time band (day) | day | 0 | 11 |  |
+| 0x022C | 556 | holding | s16 | td2_m | Defrost second time band (min) | min | 0 | 59 |  |
+| 0x0223 | 547 | holding | s16 | td2_h | Defrost second time band (hours) | hour | 0 | 23 |  |
+| 0x022A | 554 | holding | s16 | td3_d | Defrost third time band (day) | day | 0 | 11 |  |
+| 0x022F | 559 | holding | s16 | td3_m | Defrost third time band (min) | min | 0 | 59 |  |
+| 0x022E | 558 | holding | s16 | td3_h | Defrost third time band (hours) | hour | 0 | 23 |  |
+| 0x0227 | 551 | holding | s16 | td4_d | Defrost fourth time band (day) | day | 0 | 11 |  |
+| 0x022D | 557 | holding | s16 | td4_m | Defrost fourth time band (min) | min | 0 | 59 |  |
+| 0x022B | 555 | holding | s16 | td4_h | Defrost fourth time band (hours) | hour | 0 | 23 |  |
+| 0x0220 | 544 | holding | s16 | td5_d | Defrost fifth time band (day) | day | 0 | 11 |  |
+| 0x0222 | 546 | holding | s16 | td5_m | Defrost fifth time band (min) | min | 0 | 59 |  |
+| 0x0228 | 552 | holding | s16 | td5_h | Defrost fifth time band (hours) | hour | 0 | 23 |  |
+| 0x0221 | 545 | holding | s16 | td6_d | Defrost sixth time band (day) | day | 0 | 11 |  |
+| 0x0235 | 565 | holding | s16 | td6_m | Defrost sixth time band (min) | min | 0 | 59 |  |
+| 0x0224 | 548 | holding | s16 | td6_h | Defrost sixth time band (hours) | hour | 0 | 23 |  |
+| 0x0239 | 569 | holding | s16 | td7_d | Defrost seventh time band (day) | day | 0 | 11 |  |
+| 0x0233 | 563 | holding | s16 | td7_m | Defrost seventh time band (min) | min | 0 | 59 |  |
+| 0x0236 | 566 | holding | s16 | td7_h | Defrost seventh time band (hours) | hour | 0 | 23 |  |
+| 0x023C | 572 | holding | s16 | td8_d | Defrost eighth time band (day) | day | 0 | 11 |  |
+| 0x023E | 574 | holding | s16 | td8_m | Defrost eighth time band (min) | min | 0 | 59 |  |
+| 0x023A | 570 | holding | s16 | td8_h | Defrost eighth time band (hours) | hour | 0 | 23 |  |
+| 0x023D | 573 | holding | s16 | toff_d | Light/aux shutdown day | day | 0 | 11 |  |
+| 0x0238 | 568 | holding | s16 | toff_m | Light/aux shutdown minutes | min | 0 | 59 |  |
+| 0x0230 | 560 | holding | s16 | toff_h | Light/aux shutdown hours | hour | 0 | 23 |  |
+| 0x023F | 575 | holding | s16 | ton_d | Light/aux start-up day | day | 0 | 11 |  |
+| 0x023B | 571 | holding | s16 | ton_m | Light/aux start-up minutes | min | 0 | 59 |  |
+| 0x0237 | 567 | holding | s16 | ton_h | Light/aux start-up hours | hour | 0 | 23 |  |
+| 0x0209 | 521 | holding | s16 | HA1_y | Second-last HA event year | Year | 0 | 0 |  |
+| 0x020E | 526 | holding | s16 | HA1_t | Second-last HA event length | hour | 0 | 0 |  |
+| 0x0203 | 515 | holding | s16 | HA1_d | Second-last HA event day | day | 0 | 0 |  |
+| 0x0206 | 518 | holding | s16 | HA1_M | Second-last HA event month | month | 0 | 0 |  |
+| 0x020A | 522 | holding | s16 | HA1_m | Second-last HA event minute | min | 0 | 0 |  |
+| 0x020C | 524 | holding | s16 | HA1_h | Second-last HA event hour | hour | 0 | 0 |  |
+| 0x020F | 527 | holding | s16 | HA2_y | Third-last HA event year | Year | 0 | 0 |  |
+| 0x0208 | 520 | holding | s16 | HA2_t | Third-last HA event length | hour | 0 | 0 |  |
+| 0x020B | 523 | holding | s16 | HA2_d | Third-last HA event day | day | 0 | 0 |  |
+| 0x0207 | 519 | holding | s16 | HA2_M | Third-last HA event month | month | 0 | 0 |  |
+| 0x0200 | 512 | holding | s16 | HA2_m | Third-last HA event minute | min | 0 | 0 |  |
+| 0x020D | 525 | holding | s16 | HA2_h | Third-last HA event hour | hour | 0 | 0 |  |
+| 0x01F0 | 496 | holding | s16 | HA_y | Last HA event year | year |  |  |  |
+| 0x0205 | 517 | holding | s16 | HA_t | Last HA event length | hour | 0 | 0 |  |
+| 0x01F2 | 498 | holding | s16 | HA_d | Last HA event day | day | 0 | 0 |  |
+| 0x01F8 | 504 | holding | s16 | HA_M | Last HA event month | month | 0 | 0 |  |
+| 0x01F4 | 500 | holding | s16 | HA_m | Last HA event minute | min | 0 | 0 |  |
+| 0x01F1 | 497 | holding | s16 | HA_h | Last HA event hour | hour | 0 | 0 |  |
+| 0x0213 | 531 | holding | s16 | HF1_y | Second-last HF event year | Year | 0 | 0 |  |
+| 0x0217 | 535 | holding | s16 | HF1_t | Second-last HF event length | hour | 0 | 0 |  |
+| 0x021A | 538 | holding | s16 | HF1_d | Second-last HF event day | day | 0 | 0 |  |
+| 0x021C | 540 | holding | s16 | HF1_M | Second-last HF event month | month | 0 | 0 |  |
+| 0x021F | 543 | holding | s16 | HF1_m | Second-last HF event minute | min | 0 | 0 |  |
+| 0x021E | 542 | holding | s16 | HF1_h | Second-last HF event hour | hour | 0 | 0 |  |
+| 0x021B | 539 | holding | s16 | HF2_y | Third-last HF event year | Year | 0 | 0 |  |
+| 0x0211 | 529 | holding | s16 | HF2_t | Third-last HF event length | hour | 0 | 0 |  |
+| 0x0210 | 528 | holding | s16 | HF2_d | Third-last HF event day | day | 0 | 0 |  |
+| 0x021D | 541 | holding | s16 | HF2_M | Third-last HF event month | month | 0 | 0 |  |
+| 0x0212 | 530 | holding | s16 | HF2_m | Third-last HF event minute | min | 0 | 0 |  |
+| 0x0218 | 536 | holding | s16 | HF2_h | Third-last HF event hour | hour | 0 | 0 |  |
+| 0x0202 | 514 | holding | s16 | HF_y | Last HF event year | Year | 0 | 0 |  |
+| 0x0216 | 534 | holding | s16 | HF_t | Last HF event length | hour | 0 | 0 |  |
+| 0x0204 | 516 | holding | s16 | HF_d | Last HF event day | day | 0 | 0 |  |
+| 0x0201 | 513 | holding | s16 | HF_M | Last HF event month | month | 0 | 0 |  |
+| 0x0219 | 537 | holding | s16 | HF_m | Last HF event minute | min | 0 | 0 |  |
+| 0x0215 | 533 | holding | s16 | HF_h | Last HF event hour | hour | 0 | 0 |  |
+| 0x01A5 | 421 | holding | s16 | rd | Working temperature differential | °C/°F | 0.1 | 20 |  |
+| 0x01CF | 463 | holding | s16 | /tI | Display on internal terminal |  | 1 | 6 |  |
+| 0x01C4 | 452 | holding | s16 | rt | Temperature monitoring interval | hour | 0 | 0 |  |
+| 0x0035 | 53 | coil | bool | HSA | Enable other alarms from other devices in the LAN |  |  |  |  |
+| 0x0032 | 50 | coil | bool | HrA | Enable remote master AUX relay status |  |  |  |  |
+| 0x003E | 62 | coil | bool | HrL | Enable remote master light relay status |  |  |  |  |
+| 0x0234 | 564 | holding | s16 | In | Master Slave address selection |  |  |  |  |
+| 0x01E4 | 484 | holding | s16 | F0 | Fan management |  | 0 | 2 |  |
+| 0x01AC | 428 | input | s16 | rH | Max. read temperature | °C/°F | 0 | 0 |  |
+| 0x01AA | 426 | input | s16 | rL | Min. read temperature | °C/°F | 0 | 0 |  |
+| 0x01C1 | 449 | holding | s16 | r3 | Operation mode |  | 0 | 2 |  |
+| 0x01F7 | 503 | holding | s16 | HAn | Number of HA events |  | 0 | 0 |  |
+| 0x01FB | 507 | holding | s16 | HFn | Number of HF events |  | 0 | 0 |  |
+| 0x0231 | 561 | holding | s16 | Hdn | Number of available default parameter settings |  |  |  |  |
+| 0x002F | 47 | coil | bool | c10 | Select PD by time or pressure |  | 0 | 1 |  |
+| 0x002E | 46 | coil | bool | d9 | Defrost priority over compr. protection |  | 0 | 1 |  |
+| 0x01FF | 511 | holding | s16 | HPr | Report printed |  | 0 | 15 |  |
+| 0x01EE | 494 | holding | s16 | dH | Proportional factor of dl variation |  | 0 | 100 |  |
+| 0x01CA | 458 | holding | s16 | /3 | Probe display slowdown |  | 0 | 15 |  |
+| 0x01F6 | 502 | holding | s16 | H1 | Relay 4 |  | 0 | 13 |  |
+| 0x0232 | 562 | holding | s16 | AdF | Antifreeze alarm delay |  |  |  |  |
+| 0x01FD | 509 | holding | s16 | Htd | HACCP alarm delay |  | 0 | 250 |  |
+| 0x0245 | 581 | holding | s16 | d8d | Alarm delay for door left open too long |  |  |  |  |
+| 0x01D4 | 468 | holding | s16 | d5 | Defrost delay at power on | min | 0 | 250 |  |
+| 0x01E0 | 480 | holding | s16 | A7 | External alarm delay detection | min | 0 | 250 |  |
+| 0x01D1 | 465 | holding | s16 | d3 | defrost start-up delay | min | 0 | 250 |  |
+| 0x01D5 | 469 | holding | s16 | c0 | Compr. and fan start-up at power on | min | 0 | 15 |  |
+| 0x01E2 | 482 | holding | s16 | Acd | Condenser high temperature alarm delay | min | 0 | 250 |  |
+| 0x01D7 | 471 | holding | s16 | c8 | Compr. start-up delay after pump-down valve opening | Sec | 0 | 60 |  |
+| 0x01BE | 446 | holding | s16 | tc_y | Current year | year | 0 | 99 |  |
+| 0x01B7 | 439 | holding | s16 | tc_d | Current day | day | 1 | 31 |  |
+| 0x01BB | 443 | holding | s16 | tc_u | Current week day | day | 1 | 7 |  |
+| 0x003F | 63 | coil | bool | H8 | Light or AUX request by RTC |  | 0 | 1 |  |
+| 0x01BF | 447 | holding | s16 | tc_M | Current month | month | 1 | 12 |  |
+| 0x01B0 | 432 | holding | s16 | tc_m | Current minutes | min | 0 | 59 |  |
+| 0x01BD | 445 | holding | s16 | tc_h | Current hours | hour | 0 | 23 |  |
+| 0x003A | 58 | coil | bool | H9 | Enable setpoint variation by RTC |  |  |  |  |
+| 0x01E3 | 483 | holding | s16 | d10 | Defrost start-up based on compressor running time | hour | 0 | 250 |  |
+| 0x0029 | 41 | coil | bool | /5 | Select °C/°F (0 = °C; 1 = °F) |  | 0 | 1 |  |
+| 0x01A6 | 422 | holding | s16 | r2 | Set point max. value | °C/°F | r1 | 200 |  |
+| 0x01A9 | 425 | holding | s16 | r1 | Set point min. value | °C/°F | -50 | r2 |  |
+| 0x0194 | 404 | holding | s16 | St | Working temperature setpoint | °C/°F | r1 | r2 |  |
+| 0x01A3 | 419 | holding | s16 | r4 | Automatic variation of night time set point | °C/°F | -20 | 20 |  |
+| 0x01B3 | 435 | holding | s16 | ALF | Antifreeze alarm threshold |  |  |  |  |
+| 0x01CE | 462 | holding | s16 | /4 | Virtual probe |  | 0 | 100 |  |
+| 0x01CC | 460 | holding | s16 | /2 | Measurement stability |  | 1 | 15 |  |
+| 0x01ED | 493 | holding | s16 | A6 | Compressor cut-out from external alarm | min | 0 | 100 |  |
+| 0x0019 | 25 | coil | bool | s_CHT | Condenser high temperature alarm |  | 0 | 1 |  |
+| 0x0015 | 21 | discrete | bool | s_AtS | Auto-start pump down alarm |  | 0 | 1 |  |
+| 0x0014 | 20 | discrete | bool | s_LP | Low pressure alarm |  | 0 | 1 |  |
+| 0x001A | 26 | discrete | bool | s_HA | HA type HACCP alarm |  | 0 | 1 |  |
+| 0x001E | 30 | discrete | bool | s_HF | HF type HACCP alarm |  | 0 | 1 |  |
+| 0x0017 | 23 | discrete | bool | s_IA | Immediate external alarm |  | 0 | 1 |  |
+| 0x0010 | 16 | coil | bool | s_dA | Delayed external alarm |  | 0 | 1 |  |
+| 0x0013 | 19 | discrete | bool | s_Etc | RTC fault alarm |  | 0 | 1 |  |
+| 0x0003 | 3 | discrete | bool | s_pre1 | Probe 1 fault alarm |  | 0 | 1 |  |
+| 0x0006 | 6 | discrete | bool | s_pre2 | Probe 2 fault alarm |  | 0 | 1 |  |
+| 0x000F | 15 | discrete | bool | s_pre3 | Probe 3 fault alarm |  | 0 | 1 |  |
+| 0x000A | 10 | discrete | bool | s_pre4 | Probe 4 fault alarm |  | 0 | 1 |  |
+| 0x000E | 14 | discrete | bool | s_pre5 | Probe 5 fault alarm |  | 0 | 1 |  |
+| 0x001D | 29 | discrete | bool | s_Ed1 | Evaporator 1 timeout defrost alarm |  | 0 | 1 |  |
+| 0x0018 | 24 | discrete | bool | s_Ed2 | Evaporator 2 timeout defrost alarm |  | 0 | 1 |  |
+| 0x001C | 28 | discrete | bool | s_dor | Door open time-out alarm |  | 0 | 1 |  |
+| 0x003C | 60 | coil | bool | Aux | AUX ON/OFF command |  | 0 | 1 |  |
+| 0x0039 | 57 | coil | bool | HACCP | Low relative humidity command |  | 0 | 1 |  |
+| 0x0028 | 40 | coil | bool | C.Cycle | Continuous cycle command |  | 0 | 1 |  |
+| 0x0020 | 32 | coil | bool | Defr | Defrost command |  | 0 | 1 |  |
+| 0x0033 | 51 | coil | bool | Light | Light ON/OFF command |  | 0 | 1 |  |
+| 0x0036 | 54 | coil | bool | On/Off | Unit ON/OFF command (0 = ON, 1 = OFF) |  | 0 | 1 |  |
+| 0x0004 | 4 | discrete | bool |  | Digital input 1 status |  | 0 | 1 |  |
+| 0x0001 | 1 | discrete | bool |  | Digital input 2 status |  | 0 | 1 |  |
+| 0x01B8 | 440 | holding | s16 | s_vdI | dI interval calculated |  | -7500 | 15000 |  |
+| 0x0007 | 7 | discrete | bool |  | Compressor relay status |  | 0 | 1 |  |
+| 0x0000 | 0 | discrete | bool | rl.def | Defrost relay status |  | 0 | 1 |  |
+| 0x000D | 13 | discrete | bool |  | Fan relay status |  | 0 | 1 |  |
+| 0x0008 | 8 | discrete | bool | rl.aux1 | AUX 1 relay status |  | 0 | 1 |  |
+| 0x0193 | 403 | input | s16 | s_pr1 | Probe 1 value | °C/°F | 0 | 0 |  |
+| 0x019A | 410 | input | s16 | s_pr3 | Probe 3 value | °C/°F | 0 | 0 |  |
+| 0x019E | 414 | input | s16 | s_pr4 | Probe 4 value | °C/°F | 0 | 0 |  |
+| 0x019F | 415 | input | s16 | s_pr5 | Probe 5 value | °C/°F | 0 | 0 |  |
+| 0x002D | 45 | discrete | bool | c.cycle | Continuous cycle status |  | 0 | 1 |  |
+| 0x002B | 43 | discrete | bool | s_doors | Door status |  | 0 | 1 |  |
+| 0x01DF | 479 | holding | s16 | c7 | Maximum time of pump down | min | 0 | 30 |  |
+| 0x01D6 | 470 | holding | s16 | c2 | Minimum compressor OFF time | min | 0 | 15 |  |
+| 0x01D3 | 467 | holding | s16 | c3 | Minimum compressor ON time | min | 0 | 15 |  |
+| 0x01D9 | 473 | holding | s16 | c1 | Min. interval time between 2 comp. start-ups | min | 0 | 15 |  |
+| 0x01E1 | 481 | holding | s16 | AF | Light off time by light sensor | Sec | 0 | 250 |  |
+| 0x01AE | 430 | holding | s16 | dt1 | Evaporator defrost end temperature | °C/°F | -50 | 200 |  |
+| 0x01AF | 431 | holding | s16 | dt2 | Aux. evaporator defrost end temperature | °C/°F | -50 | 200 |  |
+| 0x01BA | 442 | holding | s16 | dt3 | Defrost termination setpoint with 3rd probe |  |  |  |  |
+| 0x003D | 61 | coil | bool | F2 | Fan off with compressor off |  | 0 | 1 |  |
+| 0x01A4 | 420 | holding | s16 | F4 | Temperature fan stopped | °C/°F | -50 | 200 |  |
+| 0x01A1 | 417 | holding | s16 | F1 | Temperature fan start-up | °C/°F | -50 | 200 |  |
+| 0x01A7 | 423 | holding | s16 | d11 | Temperature threshold of running time | °C/°F | -20 | 20 |  |
+| 0x01A0 | 416 | holding | s16 | AH | High temperature alarm threshold | °C/°F | -50 | 200 |  |
+| 0x01AD | 429 | holding | s16 | AL | Low temperature alarm threshold | °C/°F | -50 | 200 |  |
+| 0x01D8 | 472 | holding | s16 | dP1 | Maximum defrost duration | min | 1 | 250 |  |
+| 0x01D0 | 464 | holding | s16 | dI | Interval between defrosts | hour | 0 | 250 |  |
+| 0x01F5 | 501 | holding | s16 | Fd | Fan off time after defrost | min | 0 | 15 |  |
+| 0x01DD | 477 | holding | s16 | d0 | Defrost type |  | 0 | 4 |  |
+| 0x01CB | 459 | holding | s16 | /P | Select probe type |  | 0 | 2 |  |
+| 0x0025 | 37 | coil | bool | A1 | AL and AH threshold type |  | 0 | 1 |  |
+| 0x01B9 | 441 | holding | s16 | rn | Dead band |  |  |  |  |
 ## Eliwell
 
 ### ID 974 LX
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x373F | 14143 | holding | u16 | Cit | Minimum compressor ON time | min | 0 | 250 |  |
 | 0x3740 | 14144 | holding | u16 | CAt | Maximum compressor ON time | min | 0 | 250 |  |
@@ -695,7 +1189,7 @@
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x374B | 14155 | holding | u16 | Cit | Minimum compressor output activation time |  | 0 | 250 |  |
 | 0x374C | 14156 | holding | u16 | CAt | Maximum compressor output activation time |  | 0 | 250 |  |
@@ -928,7 +1422,7 @@
 
 Открыть на отдельной странице
 
-| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы<br>измерения | Значения / Минимум | Значения / Максимум | Значения |
+| Адрес / в Hex | Адрес / в DEC | Тип | Формат | Имя | Назначение | Единицы | Значения / Минимум | Значения / Максимум | Значения |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x374C | 14156 | holding | u16 | HC | Режим работы регулятора (Нагрев/Охлаждение) | флаг | 0 | 1 |  |
 | 0x374F | 14159 | holding | u16 | dOd | Блокировка нагрузок цифровым входом реле двери | число | 0 | 3 |  |
@@ -1397,9 +1891,9 @@
 
 | Адрес / Dec | Адрес / Hex | Параметры регистра / Тип | Параметры регистра / Доступ | Параметры регистра / Формат | Описание | Значения | Примечание |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 110 | 0x006E | Holding | RW | u16 | Скорость порта RS-485.<br>Настройка параметров подключения по RS-485 | x100, Боды<br>12 — 1200 бит/с,<br>24 — 2400 бит/с,<br>48 — 4800 бит/с,<br>96 — 9600 бит/с,<br>192 — 19 200 бит/с,<br>384 — 38 400 бит/с,<br>576 — 57 600 бит/с,<br>1152 — 115 200 бит/с |  |
-| 111 | 0x006F | Holding | RW | u16 | Настройка бита чётности порта RS-485 | 0 — нет бита чётности (none),<br>1 — нечётный (odd),<br>2 — чётный (even) |  |
-| 112 | 0x0070 | Holding | RW | u16 | Количество стоп-битов порта RS-485<br>Подробнее: игнорирование стопбитов | 1, 2 |  |
+| 110 | 0x006E | Holding | RW | u16 | Скорость порта RS-485. | x100, Боды |  |
+| 111 | 0x006F | Holding | RW | u16 | Настройка бита чётности порта RS-485 | 0 — нет бита чётности (none), |  |
+| 112 | 0x0070 | Holding | RW | u16 | Количество стоп-битов порта RS-485 | 1, 2 |  |
 | 128 | 0x0080 | Holding | RW | u16 | Modbus-адрес устройства (подробнее) |  |  |
 | 200-205 | 0x00C8 - 0x00CD | Input | RO | string | Модель устройства |  |  |
 | 206-219 | 0x00CE - 0x00DB | Input | RO | string | Расширение модели устройства. | Для чтения модели устройства нужно читать диапазон из 20 регистров (200 - 219) | Только в версиях прошивок, где есть Быстрый Modbus |
@@ -1418,10 +1912,10 @@
 | 120 | 0x0078 | Holding | RW | u16 | Перезагрузка устройства без сохранения состояния | любое, отличное от 0 перезагружает устройство |  |
 | 129 | 0x0081 | Holding | RW | u16 | Перевод в режим обновления прошивки на 2 минуты | любое, отличное от 0 переводит устройство в режим обновления прошивки |  |
 | 330-336 | 0x014A - 0x0150 | Holding | RO | string | Версия загрузчика |  |  |
-| 130 | 0x0082 | Holding | RW | u16 | Отключение светодиода Status | 0 - включен<br>1 - отключен |  |
-| 131 | 0x0083 | Holding | RW | u16 | Перевод в режим обновления прошивки на текущих настройках соединения.<br>Для проверки того, поддерживает ли текущая прошивка и загрузчик обновление прошивки на текущих настройках соединения, нужно прочитать значение данного регистра: если чтение успешно и значение равно 0, то функция поддерживается. | запись 1 переводит устройство в режим обновления прошивки | С версии прошивки 1.4.2 |
-| 113 | 0x0071 | Holding | RW | u16 | Время перед отправкой ответа на modbus запрос | мс<br>0 - 254 (0) | Только в версиях прошивок, где есть Быстрый Modbus |
-| 114 | 0x0072 | Holding | RW | u16 | Режим непрерывного чтения регистров с зазором | 0 - отключен<br>1 - включен<br>2 - включение сохраняется после перезагрузки | Только в версиях прошивок, где есть Быстрый Modbus |
+| 130 | 0x0082 | Holding | RW | u16 | Отключение светодиода Status | 0 - включен |  |
+| 131 | 0x0083 | Holding | RW | u16 | Перевод в режим обновления прошивки на текущих настройках соединения. | запись 1 переводит устройство в режим обновления прошивки | С версии прошивки 1.4.2 |
+| 113 | 0x0071 | Holding | RW | u16 | Время перед отправкой ответа на modbus запрос | мс | Только в версиях прошивок, где есть Быстрый Modbus |
+| 114 | 0x0072 | Holding | RW | u16 | Режим непрерывного чтения регистров с зазором | 0 - отключен | Только в версиях прошивок, где есть Быстрый Modbus |
 | 121 | 0x0079 | Input | RO | u16 | Текущее напряжение питания | мВ |  |
 | 122 | 0x007A | Input | RO | u16 | Минимальное напряжение питания с момента загрузки, без усреднения | мВ |  |
 | 125 | 0x007D | Input | RO | u16 | Текущее напряжение питания, без усреднения | мВ |  |
@@ -1429,14 +1923,18 @@
 | 123 | 0x007B | Input | RO | u16 | Напряжение питания микроконтроллера | мВ |  |
 | 124 | 0x007C | Input | RO | s16 | Внутренняя температура микроконтроллера | x0.1, °C |  |
 | 304-319 | 0x0130-0x013F | Input | RO | string | Номер партии устройства. Регистр доступен только для устройств, произведенных с 21.01.26. |  | С версии прошивки 1.5.0 |
-| 816­-818 | 0x0330 ­- 0x0332 | Input | RO | u16 | Используются для определения модели контроллера |  |  |
+| 816 | 0x0330 | Input | RO | u16 | Carel: количество регистров типа analog / Eliwell Family ID |  |  |
+| 817 | 0x0331 | Input | RO | u16 | Carel: количество регистров типа integer |  |  |
+| 818 | 0x0332 | Input | RO | u16 | Carel: количество регистров типа discrete |  |  |
+| 819-821 | 0x0333 ­- 0x0335 | Input | RO | u16 | Определение типа холодильного контроллера |  |  |
+| 65500 | 0xFFDC | Coil | RW | bool | Служебный регистр для визуального тестирования светодиодов индикации | запись 1 приводит к включению всех светодиодов индикации |  |
 | 64256-64383 | 0xFB00-0xFB7F | Input | RO | u16 | FlashFS: свободное место на странице | байт | С версии прошивки 1.5.0 |
 | 64384-64511 | 0xFB80-0xFBFF | Input | RO | u16 | FlashFS: сумма размеров актуальных файлов на странице | байт | С версии прошивки 1.5.0 |
-| 64512-64639 | 0xFC00-0xFC7F | Input | RO | u16 | FlashFS: фрагментация страницы | 0 - 100%<br>0 - все данные актуальны,<br>100 - нет актуальных данных | С версии прошивки 1.5.0 |
+| 64512-64639 | 0xFC00-0xFC7F | Input | RO | u16 | FlashFS: фрагментация страницы | 0 - 100% | С версии прошивки 1.5.0 |
 | 64640-64767 | 0xFC80-0xFCFF | Input | RO | u16 | FlashFS: счетчик количества стираний страницы |  | С версии прошивки 1.5.0 |
-| 65504 | 0xFFE0 | Input | RO | u16 | Максимальный размер используемого стека | байт<br>0 - стек поврежден | С версии прошивки 1.5.0 |
+| 65504 | 0xFFE0 | Input | RO | u16 | Максимальный размер используемого стека | байт | С версии прошивки 1.5.0 |
 | 65505 | 0xFFE1 | Input | RO | u16 | Объём свободной оперативной памяти | байт | С версии прошивки 1.5.0 |
 | 65506 | 0xFFE2 | Input | RO | u16 | Объем используемой оперативной памяти | байт | С версии прошивки 1.5.0 |
 | 65507 | 0xFFE3 | Input | RO | u16 | Размер стека | байт | С версии прошивки 1.5.0 |
-| 65508 | 0xFFE4 | Input | RO | u16 | Причина последней перезагрузки МК | 1 - LPWR,<br>2 - WWDG,<br>3 - IWDG,<br>4 - SFT,<br>5 - POR,<br>6 - PIN,<br>7 - OBL,<br>8 - V18PWR | С версии прошивки 1.5.0 |
+| 65508 | 0xFFE4 | Input | RO | u16 | Причина последней перезагрузки МК | 1 - LPWR, | С версии прошивки 1.5.0 |
 | 65509 | 0xFFE5 | Input | RO | u32 | Счетчик обновлений прошивки |  | С версии прошивки 1.5.0 |
